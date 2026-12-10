@@ -389,6 +389,8 @@ nav.bottom button{border-radius:999px}
 const $=s=>document.querySelector(s);
 function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 /* Theme — default Auto */
+const DEV_ICON_PC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>';
+const DEV_ICON_PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>';
 const THEME_ICONS={light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" stroke="none"/></svg>'};
 function cycleTheme(){let cur=localStorage.getItem('lsh-theme')||'auto';setTheme(cur==='auto'?'light':cur==='light'?'dark':'auto');toast('Theme: '+(localStorage.getItem('lsh-theme')==='light'?'Day':localStorage.getItem('lsh-theme')==='dark'?'Night':'Auto'))}
 function setTheme(m){localStorage.setItem('lsh-theme',m);applyTheme()}
@@ -413,7 +415,7 @@ async function loadInfo(){
     $('#devCount').textContent=devs.length?devs.length+(devs.length===1?' device':' devices'):'';
     if(!devs.length){dl.innerHTML='<div class="empty">No device has opened this page yet</div>'}
     else dl.innerHTML=devs.map(dv=>{
-      let ic=dv.kind==='PC'?'{MON}':'{PHONE}';
+      let ic=dv.kind==='PC'?DEV_ICON_PC:DEV_ICON_PHONE;
       let col=dv.kind==='PC'?'var(--accent2)':'var(--accent)';
       let when=dv.online?'<span class="on">● Online</span>':'<span class="off">Last seen '+relTime(dv.last)+'</span>';
       return '<div class="devrow"><div class="ficon" style="background:var(--soft);color:'+col+'">'+ic+'</div><div class="dmeta"><div class="dname">'+esc(dv.label)+'</div><div class="dsub">'+esc(dv.ip)+' • '+dv.kind+'</div></div>'+when+'</div>';
