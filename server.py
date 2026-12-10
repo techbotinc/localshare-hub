@@ -17,6 +17,7 @@ BASE = Path(__file__).resolve().parent
 SHARED = BASE / "shared"
 SHARED.mkdir(exist_ok=True)
 CLIP_FILE = BASE / "clipboard.txt"
+HIST_FILE = BASE / "clipboard_history.json"
 if not CLIP_FILE.exists():
     CLIP_FILE.write_text("", encoding="utf-8")
 
@@ -36,6 +37,18 @@ def get_clip():
 
 def set_clip(text):
     CLIP_FILE.write_text(text, encoding="utf-8")
+
+def get_history():
+    try:
+        return json.loads(HIST_FILE.read_text(encoding="utf-8"))
+    except:
+        return []
+
+def add_history(text):
+    hist=get_history()
+    hist=[h for h in hist if h.get("text")!=text]
+    hist.insert(0,{"text":text,"ts":int(time.time())})
+    HIST_FILE.write_text(json.dumps(hist[:20], ensure_ascii=False), encoding="utf-8")
 
 def human_size(n):
     for u in ["B","KB","MB","GB"]:
@@ -110,7 +123,7 @@ html[data-theme="light"] .tag{color:#009e77}
 .drop .cloud{width:64px;height:64px;margin:0 auto 14px;border-radius:17px;background:var(--tile);display:grid;place-items:center;font-size:30px;color:var(--accent)}
 .drop b{font-size:19px;display:block}
 .drop p{color:var(--muted);font-size:14px;margin:8px 0 18px}
-button,.btn{border:0;cursor:pointer;padding:12px 18px;border-radius:13px;font-weight:700;font-size:14px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+button,.btn{border:0;cursor:pointer;padding:12px 20px;border-radius:13px;font-weight:700;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
 .primary{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(108,92,255,.35)}
 .teal{background:linear-gradient(135deg,#00c896,#00d4aa);color:#04382a}
 .ghost{background:transparent;color:var(--text)}
@@ -127,8 +140,7 @@ textarea{width:100%;min-height:172px;margin-top:16px;background:var(--input);bor
 textarea:focus{border-color:var(--accent)}
 .btnrow{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
 .btnrow .grow{flex:1}
-.icon-btns{display:flex;gap:6px;margin-left:auto;flex:0 0 auto}
-.btnrow .ghost{padding:12px 8px}
+.icon-btns{display:flex;gap:6px;margin-left:auto}
 .ibtn{background:var(--soft);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:11px;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
 .clipfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--border);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}
 .clipfoot .synced{color:#2fe6b0;font-weight:600}
@@ -149,7 +161,39 @@ html[data-theme="light"] .fbtn.dl{color:#009e77}
 .setrow .lbl{font-weight:600;min-width:110px}
 .setrow .val{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--input);border:1px solid var(--border);padding:9px 13px;border-radius:11px}
 .small-note{color:var(--muted);font-size:13px}
-nav.bottom{display:none}
+
+.view{display:none}.view.active{display:block}
+body{padding-bottom:118px}
+nav.bottom{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(560px,calc(100% - 24px));background:var(--card);border:1px solid var(--border);backdrop-filter:blur(18px);border-radius:22px;box-shadow:var(--shadow);padding:8px;z-index:50}
+nav.bottom button{flex:1;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:8px 2px;border-radius:16px}
+nav.bottom button .ic{display:block;font-size:19px;margin-bottom:3px}
+nav.bottom button.active{background:var(--accent);color:#fff}
+.page-h{font-size:24px;margin:14px 0 16px}
+.searchbar{width:100%;background:var(--input);border:1px solid var(--border);border-radius:999px;color:var(--text);padding:15px 20px;font-size:15px;outline:none;margin-bottom:16px}
+.searchbar:focus{border-color:var(--accent)}
+.storage-bar{height:9px;background:var(--border);border-radius:999px;overflow:hidden;margin:12px 0 10px}
+.storage-bar i{display:block;height:100%;background:linear-gradient(90deg,#00c896,#00d4aa);border-radius:999px}
+.fchips{display:flex;gap:9px;overflow-x:auto;padding:4px 0 8px;margin-bottom:8px;scrollbar-width:none}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;background:var(--soft);border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer}
+.fchip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ghead{font-size:17px;font-weight:700;margin:18px 0 4px}
+.fab{position:fixed;right:22px;bottom:96px;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;font-size:28px;box-shadow:0 10px 26px rgba(108,92,255,.45);z-index:60;display:none;place-items:center;padding:0}
+.fab.show{display:grid}
+.hist{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--border);cursor:pointer}
+.hist:last-child{border-bottom:0}
+.hist .prev{flex:1;min-width:0}
+.hist .txt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist .tm{color:var(--muted);font-size:12.5px;margin-top:2px}
+.hist.current{border-left:3px solid var(--accent2);padding-left:10px}
+.set-group{color:var(--muted);font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin:20px 0 10px}
+.srow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:0}
+.srow .k{font-weight:600}
+.srow .v{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.danger-txt{color:#ff8aa0}
+html[data-theme="light"] .danger-txt{color:#d81b60}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(80px);background:#141830;color:#fff;border:1px solid rgba(255,255,255,.25);padding:12px 18px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s;z-index:99;max-width:92vw;text-align:center;opacity:0}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 @media(max-width:900px){
@@ -172,11 +216,16 @@ nav.bottom{display:none}
  .chips{display:flex}
  .btnrow .primary,.btnrow .teal{flex:1}
  nav.bottom{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(18px);border-radius:22px;box-shadow:var(--shadow);padding:8px;z-index:50}
- nav.bottom a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:12px;font-weight:600;padding:8px 2px;border-radius:16px}
- nav.bottom a .ic{display:block;font-size:19px;margin-bottom:3px}
- nav.bottom a.active{background:var(--accent);color:#fff}
+ nav.bottom button{flex:1}
+ 
+ 
  #toast{bottom:104px}
 }
+
+nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px))}
+#view-clipboard .btnrow{gap:8px}
+#view-clipboard .btnrow button{padding:11px 12px;font-size:13.5px}
+#view-clipboard .icon-btns{margin-left:0}
 </style></head>
 <body><div class="wrap">
 <header class="top">
@@ -186,6 +235,7 @@ nav.bottom{display:none}
 <div class="theme-switch"><button data-mode="light" onclick="setTheme('light')">☀ Day</button><button data-mode="dark" onclick="setTheme('dark')">🌙 Night</button><button data-mode="auto" onclick="setTheme('auto')">◐ Auto</button></div>
 </header>
 
+<main id="view-home" class="view active">
 <section class="devices">
 <div class="card dev"><div class="tile">📱</div><div><div class="name"><span id="serverName">This Server</span><span class="tag">This server</span></div><div class="sub" id="serverSub">LocalShare Server • Local WiFi</div></div></div>
 <div class="swap">⇄</div>
@@ -205,10 +255,10 @@ nav.bottom{display:none}
 <h2>📋 Shared Clipboard <span class="right-note" id="charCount">0 chars</span></h2>
 <textarea id="clip" placeholder="Type or paste text here..."></textarea>
 <div class="btnrow">
-<button class="teal grow" onclick="copyClip()">⧉ Copy</button>
-<button class="primary grow" onclick="saveClip()">➤ Send Clipboard</button>
-<button class="ghost" onclick="pasteClip()">📋 Paste</button>
-<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)">↻</button><button class="ibtn" title="Clear" onclick="clearClip()">🗑</button></div>
+<button class="teal grow" onclick="copyClipFrom('clip')">⧉ Copy</button>
+<button class="primary grow" onclick="saveClipFrom('clip')">➤ Send Clipboard</button>
+<button class="ghost" onclick="pasteClipTo('clip')">📋 Paste</button>
+<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)">↻</button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip')">🗑</button></div>
 </div>
 <div class="clipfoot"><span class="synced" id="syncNote">↻ Synced</span><span>End-to-end local</span></div>
 </section>
@@ -219,21 +269,82 @@ nav.bottom{display:none}
 <div id="fileList"></div>
 </section>
 
-<section class="card" id="settings">
-<h2>⚙ Settings</h2>
-<div class="settings-grid">
-<div class="setrow"><span class="lbl">Theme</span><div class="theme-switch"><button data-mode="light" onclick="setTheme('light')">☀ Day</button><button data-mode="dark" onclick="setTheme('dark')">🌙 Night</button><button data-mode="auto" onclick="setTheme('auto')">◐ Auto</button></div></div>
-<div class="setrow"><span class="lbl">Server</span><span class="val" id="serverAddr">—</span><button class="ghost" style="padding:9px 13px;border:1px solid var(--border);border-radius:11px" onclick="copyAddr()">⧉ Copy</button></div>
-<div class="small-note">Files are stored in the shared folder on the server device.</div>
+</main>
+
+
+<main id="view-files" class="view">
+<h1 class="page-h">Files</h1>
+<input class="searchbar" id="searchBox" type="search" placeholder="🔍  Search files" oninput="renderFilesView()">
+<section class="card" style="margin-bottom:6px">
+<h2 style="font-size:17px">Shared Folder <span class="right-note" id="storageCount"></span></h2>
+<div class="storage-bar"><i id="storageBar" style="width:0%"></i></div>
+<div class="small-note" id="storageText">—</div>
+</section>
+<div class="fchips" id="filterChips">
+<button class="fchip active" data-filter="all" onclick="setFilter('all')">All</button>
+<button class="fchip" data-filter="images" onclick="setFilter('images')">Images</button>
+<button class="fchip" data-filter="videos" onclick="setFilter('videos')">Videos</button>
+<button class="fchip" data-filter="docs" onclick="setFilter('docs')">Docs</button>
+<button class="fchip" data-filter="audio" onclick="setFilter('audio')">Audio</button>
+<button class="fchip" data-filter="archives" onclick="setFilter('archives')">Archives</button>
+</div>
+<div id="groupList"></div>
+</main>
+<button class="fab" id="fabUpload" onclick="document.getElementById('fileInput').click()">+</button>
+
+<main id="view-clipboard" class="view">
+<h1 class="page-h">Clipboard</h1>
+<section class="card" style="margin-bottom:20px">
+<h2>📋 Current Clipboard <span class="right-note" id="charCount2">0 chars</span></h2>
+<div class="small-note" id="syncNote2" style="margin-top:8px;color:#2fe6b0;font-weight:600">↻ Synced</div>
+<textarea id="clip2" placeholder="Type or paste text here..."></textarea>
+<div class="btnrow">
+<button class="teal grow" onclick="copyClipFrom('clip2')">⧉ Copy</button>
+<button class="primary grow" onclick="saveClipFrom('clip2')">➤ Send Clipboard</button>
+<button class="ghost" onclick="pasteClipTo('clip2')">📋 Paste</button>
+<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)">↻</button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip2')">🗑</button></div>
 </div>
 </section>
+<section class="card">
+<h2>History <span class="right-note" id="histCount"></span></h2>
+<div id="histList"></div>
+<div class="btnrow"><button class="ghost" style="border:1px solid var(--border);border-radius:11px;padding:10px 14px" onclick="clearHistory()">Clear History</button></div>
+</section>
+</main>
+
+<main id="view-settings" class="view">
+<h1 class="page-h">Settings</h1>
+<div class="set-group">Server</div>
+<section class="card">
+<div class="srow"><span class="k">LocalShare Server</span><span class="v" style="color:#2fe6b0;font-weight:700">● Running</span></div>
+<div class="srow"><span class="k">Address</span><span class="v mono" id="setAddr">—</span></div>
+<div class="srow"><span class="k">Port</span><span class="v" id="setPort">—</span></div>
+<div class="btnrow"><button class="ghost" style="border:1px solid var(--border);border-radius:12px;flex:1" onclick="serverAction('restart')">Restart Server</button><button style="background:rgba(255,90,122,.16);color:#ff8aa0;border:1px solid rgba(255,90,122,.35);flex:0 0 auto" onclick="serverAction('stop')">Stop</button></div>
+</section>
+<div class="set-group">Appearance</div>
+<section class="card">
+<div class="srow"><span class="k">Theme</span><span class="v"><span class="theme-switch"><button data-mode="light" onclick="setTheme('light')">☀ Day</button><button data-mode="dark" onclick="setTheme('dark')">🌙 Night</button><button data-mode="auto" onclick="setTheme('auto')">◐ Auto</button></span></span></div>
+<div class="srow"><span class="k">Language</span><span class="v">English</span></div>
+</section>
+<div class="set-group">Storage</div>
+<section class="card">
+<div class="srow"><span class="k">Shared Folder</span><span class="v mono">/shared</span></div>
+<div class="srow"><span class="k">Files</span><span class="v" id="setFiles">—</span></div>
+<div class="srow" style="cursor:pointer" onclick="clearAllFiles()"><span class="k danger-txt">Clear All Files</span><span class="v">🗑</span></div>
+</section>
+<div class="set-group">About</div>
+<section class="card">
+<div class="srow"><span class="k">LocalShare Hub</span><span class="v" id="aboutVer">v1.2</span></div>
+<div class="small-note" style="margin-top:10px">Local network only — no internet used.</div>
+</section>
+</main>
 </div>
 
 <nav class="bottom">
-<a href="#" class="active" onclick="goTop(event)"><span class="ic">⌂</span>Home</a>
-<a href="#files"><span class="ic">📁</span>Files</a>
-<a href="#clipboard"><span class="ic">📋</span>Clipboard</a>
-<a href="#settings"><span class="ic">⚙</span>Settings</a>
+<button class="navbtn active" data-view="home" onclick="showView('home')"><span class="ic">⌂</span>Home</button>
+<button class="navbtn" data-view="files" onclick="showView('files')"><span class="ic">📁</span>Files</button>
+<button class="navbtn" data-view="clipboard" onclick="showView('clipboard')"><span class="ic">📋</span>Clipboard</button>
+<button class="navbtn" data-view="settings" onclick="showView('settings')"><span class="ic">⚙</span>Settings</button>
 </nav>
 <div id="toast"></div>
 
@@ -249,13 +360,22 @@ applyTheme();
 /* Server info + QR + this-browser card */
 let serverURL=location.origin;
 async function loadInfo(){
-  try{let r=await fetch('/api/info');let d=await r.json();
+  let d={};
+  try{let r=await fetch('/api/info');d=await r.json();
     if(d.url){serverURL=d.url}
     if(d.hostname)$('#serverName').textContent=d.hostname;
     $('#serverSub').textContent='LocalShare Server • Local WiFi';
   }catch(e){}
   $('#addrChip').textContent=serverURL.replace('http://','')+' ⧉';
-  $('#serverAddr').textContent=serverURL;
+  let sa=$('#setAddr');if(sa)sa.textContent=serverURL.replace('http://','');
+  window._info=d;
+  let sp=$('#setPort');if(sp)sp.textContent=d.port;
+  let av=$('#aboutVer');if(av)av.textContent='v'+d.version;
+  let st=$('#storageText');if(st)st.textContent=d.shared_size_h+' of '+d.disk_total_h+' used';
+  let sb=$('#storageBar');if(sb)sb.style.width=Math.max(2,Math.round(d.shared_size/d.disk_total*100))+'%';
+  let sc=$('#storageCount');if(sc)sc.textContent=d.file_count+' files';
+  let sf2=$('#setFiles');if(sf2)sf2.textContent=d.file_count+' items, '+d.shared_size_h;
+  let _se=$('#serverAddr');if(_se)_se.textContent=serverURL;
   try{let qr=qrcode(0,'M');qr.addData(serverURL);qr.make();$('#qrBox').innerHTML=qr.createSvgTag({cellSize:3,margin:4})}catch(e){$('#qrBox').textContent=''}
   let ua=navigator.userAgent, mob=/Android|iPhone|iPad|Mobile/i.test(ua);
   let br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Browser';
@@ -265,38 +385,72 @@ async function loadInfo(){
 }
 function copyAddr(){navigator.clipboard&&navigator.clipboard.writeText(serverURL).then(()=>toast('Address copied ✓'))}
 $('#addrChip').onclick=copyAddr;
-/* Clipboard */
-let clipEl=$('#clip');
-function updCount(){$('#charCount').textContent=clipEl.value.length+' chars'}
-clipEl.addEventListener('input',updCount);
+/* Clipboard — Home aur Clipboard tab dono sync rehte hain */
+let clipEls=[$('#clip'),$('#clip2')];
+function updCount(){clipEls.forEach(el=>{let c=document.getElementById(el.id==='clip'?'charCount':'charCount2');if(c)c.textContent=el.value.length+' chars'})}
+clipEls.forEach(el=>el.addEventListener('input',()=>{clipEls.forEach(o=>{if(o!==el&&document.activeElement===el)o.value=el.value});updCount()}));
+function fmtHistTime(ts){let d=new Date(ts*1000),now=new Date();let y=new Date(now);y.setDate(now.getDate()-1);
+  let time=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  if(d.toDateString()===now.toDateString())return 'Today '+time;
+  if(d.toDateString()===y.toDateString())return 'Yesterday '+time;
+  return d.toLocaleDateString()+' '+time}
+function renderHistory(hist,current){
+  let box=$('#histList');if(!box)return;
+  $('#histCount').textContent=hist.length?hist.length+' items':'';
+  if(!hist.length){box.innerHTML='<div class="empty">No history yet</div>';return}
+  box.innerHTML=hist.map((h,i)=>`<div class="hist ${h.text===current?'current':''}" onclick="useHistory(${i})"><div class="ficon" style="background:var(--soft)">📋</div><div class="prev"><div class="txt">${esc(h.text)}</div><div class="tm">${fmtHistTime(h.ts)}${h.text===current?' • Current':''}</div></div><span style="font-size:16px;color:var(--muted)">⧉</span></div>`).join('');
+  window._hist=hist;
+}
+function useHistory(i){let h=(window._hist||[])[i];if(!h)return;clipEls.forEach(el=>el.value=h.text);updCount();saveClipFrom('clip2')}
+async function clearHistory(){if(!confirm('Clear clipboard history?'))return;await fetch('/api/clipboard/clear-history',{method:'POST'});loadClip();toast('History cleared')}
 async function loadClip(manual){
   try{let r=await fetch('/api/clipboard');let d=await r.json();
-    if(document.activeElement!==clipEl||manual){clipEl.value=d.text||'';updCount()}
-    $('#syncNote').textContent=d.updated?('↻ Synced '+relTime(d.updated)):'↻ Synced';
+    clipEls.forEach(el=>{if(document.activeElement!==el||manual)el.value=d.text||''});
+    updCount();
+    let note=d.updated?('↻ Synced '+relTime(d.updated)):'↻ Synced';
+    $('#syncNote').textContent=note;let n2=$('#syncNote2');if(n2)n2.textContent=note.replace('Synced','Synced with server •');
+    renderHistory(d.history||[], d.text||'');
     if(manual)toast('Clipboard refreshed');
   }catch(e){}
 }
-async function saveClip(){
-  let r=await fetch('/api/clipboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:clipEl.value})});
+async function saveClipFrom(id){
+  let el=document.getElementById(id);let text=el?el.value:'';
+  let r=await fetch('/api/clipboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
   if(r.ok){toast('Clipboard sent ✓');loadClip()}else toast('Save failed');
 }
-async function copyClip(){
-  clipEl.select();clipEl.setSelectionRange(0,999999);
-  try{await navigator.clipboard.writeText(clipEl.value);toast('Copied ✓')}catch(e){document.execCommand('copy');toast('Copied ✓')}
+async function copyClipFrom(id){
+  let el=document.getElementById(id);el.select();el.setSelectionRange(0,999999);
+  try{await navigator.clipboard.writeText(el.value);toast('Copied ✓')}catch(e){document.execCommand('copy');toast('Copied ✓')}
 }
-async function pasteClip(){
-  try{let t=await navigator.clipboard.readText();clipEl.value=t;updCount();toast('Pasted — tap Send Clipboard')}catch(e){clipEl.focus();toast('Long-press the box and tap Paste')}
+async function pasteClipTo(id){
+  let el=document.getElementById(id);
+  try{let t=await navigator.clipboard.readText();el.value=t;clipEls.forEach(o=>{if(o!==el)o.value=t});updCount();toast('Pasted — tap Send Clipboard')}catch(e){el.focus();toast('Long-press the box and tap Paste')}
 }
-function clearClip(){clipEl.value='';updCount();saveClip()}
+function clearClipFrom(id){let el=document.getElementById(id);el.value='';clipEls.forEach(o=>o.value='');updCount();saveClipFrom(id)}
 /* Files */
 function relTime(ts){let s=Math.max(0,Math.floor(Date.now()/1000-ts));if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' mins ago';if(s<86400)return Math.floor(s/3600)+' hours ago';return Math.floor(s/86400)+' days ago'}
 function icon(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp'].includes(e))return['🖼️','rgba(0,212,170,.15)'];if(['mp4','mkv','mov'].includes(e))return['🎬','rgba(108,92,255,.18)'];if(['mp3','wav','m4a'].includes(e))return['🎵','rgba(255,180,0,.16)'];if(['pdf'].includes(e))return['📕','rgba(255,90,122,.15)'];if(['zip','rar','7z'].includes(e))return['🗜️','rgba(255,160,60,.16)'];return['📄','rgba(120,140,255,.15)']}
 function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
+let allFiles=[],activeFilter='all';
+function fileCat(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp','svg'].includes(e))return'images';if(['mp4','mkv','mov','webm'].includes(e))return'videos';if(['mp3','wav','m4a','ogg'].includes(e))return'audio';if(['zip','rar','7z','tar','gz'].includes(e))return'archives';return'docs'}
+function setFilter(f){activeFilter=f;document.querySelectorAll('#filterChips .fchip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));renderFilesView()}
+function fileRow(f){let[i,bg]=icon(f.name);return `<div class="file"><div class="ficon" style="background:${bg}">${i}</div><div class="fmeta"><div class="fname">${esc(f.name)}</div><div class="fsize">${f.size_h} • ${relTime(f.mtime)}</div></div><a class="fbtn dl" href="/files/${encodeURIComponent(f.name)}" download title="Download">⬇</a><button class="fbtn del" onclick="delFile('${encodeURIComponent(f.name)}')" title="Delete">🗑</button></div>`}
+function renderFilesView(){
+  let box=$('#groupList');if(!box)return;
+  let q=($('#searchBox').value||'').toLowerCase();
+  let list=allFiles.filter(f=>(activeFilter==='all'||fileCat(f.name)===activeFilter)&&f.name.toLowerCase().includes(q));
+  if(!list.length){box.innerHTML='<section class="card"><div class="empty">No files found</div></section>';return}
+  let groups={};let now=new Date();let y=new Date();y.setDate(now.getDate()-1);
+  list.forEach(f=>{let d=new Date(f.mtime*1000);let k=d.toDateString()===now.toDateString()?'Today':(d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString());(groups[k]=groups[k]||[]).push(f)});
+  box.innerHTML=Object.keys(groups).map(k=>`<div class="ghead">${k}</div><section class="card" style="padding-top:8px;padding-bottom:8px">${groups[k].map(fileRow).join('')}</section>`).join('');
+}
 async function loadFiles(){
-  try{let r=await fetch('/api/files');let d=await r.json();let box=$('#fileList');
+  try{let r=await fetch('/api/files');let d=await r.json();allFiles=d.files;let box=$('#fileList');
   $('#fileCount').textContent=d.files.length?d.files.length+' items':'';
   if(!d.files.length){box.innerHTML='<div class="empty">No transfers yet</div>';return}
-  box.innerHTML=d.files.map(f=>{let[i,bg]=icon(f.name);return `<div class="file"><div class="ficon" style="background:${bg}">${i}</div><div class="fmeta"><div class="fname">${esc(f.name)}</div><div class="fsize">${f.size_h} • ${relTime(f.mtime)}</div></div><a class="fbtn dl" href="/files/${encodeURIComponent(f.name)}" download title="Download">⬇</a><button class="fbtn del" onclick="delFile('${encodeURIComponent(f.name)}')" title="Delete">🗑</button></div>`}).join('')
+  box.innerHTML=d.files.slice(0,5).map(fileRow).join('');
+  let sf=$('#setFiles');if(sf)sf.textContent=d.files.length+' items';
+  renderFilesView();
   }catch(e){}
 }
 async function delFile(name){if(!confirm('Delete this file?'))return;await fetch('/api/files/'+name,{method:'DELETE'});toast('File deleted');loadFiles()}
@@ -327,9 +481,29 @@ function uploadOne(f){
     xhr.send(fd);
   });
 }
+function showView(v){
+  if(!['home','files','clipboard','settings'].includes(v))v='home';
+  document.querySelectorAll('.view').forEach(m=>m.classList.toggle('active',m.id==='view-'+v));
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  $('#fabUpload').classList.toggle('show',v==='files');
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+  window.scrollTo({top:0});
+  if(v==='files')renderFilesView();
+}
+async function serverAction(act){
+  if(act==='stop'&&!confirm('Stop the server? The page will disconnect.'))return;
+  if(act==='restart'&&!confirm('Restart the server?'))return;
+  try{await fetch('/api/server/'+act,{method:'POST'});toast(act==='stop'?'Server stopping...':'Server restarting...')}catch(e){}
+  if(act==='restart')setTimeout(()=>location.reload(),2500);
+}
+async function clearAllFiles(){
+  if(!confirm('Delete ALL files in the shared folder?'))return;
+  let r=await fetch('/api/files/clear',{method:'POST'});let d=await r.json();
+  toast('Deleted '+d.removed+' files');loadFiles();loadInfo();
+}
 function goTop(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}
-loadInfo();loadClip();loadFiles();updCount();
-setInterval(()=>{if(document.activeElement!==clipEl)loadClip()},4000);
+loadInfo();loadClip();loadFiles();updCount();showView((location.hash||'#home').slice(1));
+setInterval(()=>{if(!clipEls.includes(document.activeElement))loadClip()},4000);
 setInterval(loadFiles,10000);
 </script></body></html>
 """
@@ -346,10 +520,12 @@ class Handler(BaseHTTPRequestHandler):
             body=FRONTEND.encode(); self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.send_header("Content-Length",str(len(body))); self.end_headers(); self.wfile.write(body); return
         if path=="/api/info":
             ips=local_ips(); lan=next((i for i in ips if i!="127.0.0.1"), "127.0.0.1")
-            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}"}); return
+            files=list_files(); shared_size=sum(f["size"] for f in files)
+            import shutil; du=shutil.disk_usage(str(SHARED))
+            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.2"}); return
         if path=="/api/clipboard":
             txt=get_clip(); mtime=int(CLIP_FILE.stat().st_mtime) if CLIP_FILE.exists() else 0
-            self.send_json({"text":txt,"updated":mtime}); return
+            self.send_json({"text":txt,"updated":mtime,"history":get_history()}); return
         if path=="/api/files":
             self.send_json({"files":list_files()}); return
         if path.startswith("/files/"):
@@ -366,7 +542,27 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get("Content-Length",0)); raw=self.rfile.read(length) if length else b"{}"
             try: data=json.loads(raw.decode() or "{}")
             except: data={}
-            set_clip(str(data.get("text",""))); self.send_json({"ok":True}); return
+            new_text=str(data.get("text",""))
+            prev=get_clip()
+            set_clip(new_text)
+            if new_text.strip() and new_text!=prev: add_history(new_text)
+            self.send_json({"ok":True}); return
+        if path=="/api/clipboard/clear-history":
+            HIST_FILE.write_text("[]", encoding="utf-8"); self.send_json({"ok":True}); return
+        if path=="/api/files/clear":
+            removed=0
+            for f in SHARED.iterdir():
+                if f.is_file() and not f.name.startswith("."): f.unlink(); removed+=1
+            self.send_json({"ok":True,"removed":removed}); return
+        if path=="/api/server/stop":
+            self.send_json({"ok":True})
+            import threading; threading.Timer(0.6, lambda: os._exit(0)).start(); return
+        if path=="/api/server/restart":
+            self.send_json({"ok":True})
+            import threading
+            def _restart():
+                os.execv(sys.executable, [sys.executable]+sys.argv)
+            threading.Timer(0.6, _restart).start(); return
         if path=="/api/upload":
             ctype=self.headers.get("Content-Type","")
             if "multipart/form-data" not in ctype: self.send_json({"error":"multipart required"},400); return
