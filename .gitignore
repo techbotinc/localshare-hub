@@ -1,0 +1,4 @@
+__pycache__/
+clipboard.txt
+shared/*
+!shared/.gitkeep
