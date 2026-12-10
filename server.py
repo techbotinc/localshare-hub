@@ -77,6 +77,12 @@ def local_ips():
             if ip not in ips: ips.append(ip)
     except: pass
     if "127.0.0.1" not in ips: ips.append("127.0.0.1")
+    def rank(ip):
+        if ip.startswith("192.168.") or ip.startswith("10."): return 0
+        if ip.startswith("172.") and ip.split(".")[1].isdigit() and 16 <= int(ip.split(".")[1]) <= 31: return 0
+        if ip == "127.0.0.1": return 2
+        return 1
+    ips.sort(key=rank)
     return ips
 
 FRONTEND = r"""<!DOCTYPE html>
@@ -119,7 +125,7 @@ html[data-theme="light"] .tag{color:#009e77}
 .grid{display:grid;grid-template-columns:1.18fr .82fr;gap:20px;margin-bottom:20px}
 .card h2{font-size:19px;display:flex;align-items:center;gap:9px}
 .card .right-note{margin-left:auto;color:var(--muted);font-size:13px;font-weight:500}
-.drop{margin-top:18px;border:2px dashed rgba(108,92,255,.45);border-radius:18px;padding:36px 16px 30px;text-align:center;cursor:pointer;background:var(--dropbg);transition:.2s}
+.drop{margin-top:18px;border:2px dashed rgba(108,92,255,.45);border-radius:18px;padding:24px 16px 20px;text-align:center;cursor:pointer;background:var(--dropbg);transition:.2s}
 .drop:hover,.drop.over{border-color:var(--accent2);background:rgba(0,212,170,.07)}
 .drop .cloud{width:64px;height:64px;margin:0 auto 14px;border-radius:17px;background:var(--tile);display:grid;place-items:center;font-size:30px;color:var(--accent)}
 .drop b{font-size:19px;display:block}
@@ -146,9 +152,9 @@ textarea:focus{border-color:var(--accent)}
 .clipfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--border);margin-top:18px;padding-top:14px;font-size:13px;color:var(--muted)}
 .clipfoot .synced{color:#2fe6b0;font-weight:600}
 html[data-theme="light"] .clipfoot .synced{color:#009e77}
-.file{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--border)}
+.file{display:flex;align-items:center;gap:13px;padding:10px 2px;border-bottom:1px solid var(--border)}
 .file:last-child{border-bottom:0}
-.ficon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+.ficon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:0 0 auto}
 .fmeta{flex:1;min-width:0}
 .fname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsize{color:var(--muted);font-size:13px;margin-top:2px}
@@ -223,7 +229,21 @@ html[data-theme="light"] .danger-txt{color:#d81b60}
  #toast{bottom:104px}
 }
 
-nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px))}
+nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 24px));border-radius:28px}
+nav.bottom button{border-radius:999px}
+.theme-cycle{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.theme-cycle .icn{width:20px;height:20px}
+.pill{margin-left:2px}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#5B4BFF 0%,#6C5CFF 45%,#00A98F 115%);border-radius:24px;padding:22px;color:#fff;margin:4px 0 18px;box-shadow:0 14px 34px rgba(92,76,255,.28)}
+.hero-main{min-width:0}
+.hero-name{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
+.hero-name .icn{width:22px;height:22px}
+.hero-sub{opacity:.88;margin-top:5px;font-size:13.5px}
+.hero-addr{margin-top:13px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;padding:8px 15px;border-radius:999px;cursor:pointer}
+.hero-client{margin-top:11px;font-size:12.5px;opacity:.78}
+.hero #qrBox{margin-left:auto}
+.hero #qrBox svg{width:88px;height:88px}
+#clip{min-height:104px}
 #view-clipboard .btnrow{gap:8px}
 #view-clipboard .btnrow button{padding:11px 12px;font-size:13.5px}
 #view-clipboard .icon-btns{margin-left:0}
@@ -231,17 +251,19 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 <body><div class="wrap">
 <header class="top">
 <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><h1>LocalShare Hub</h1>
-<div class="pill">● Live • Local Network</div>
-<button class="addr" id="addrChip" title="Copy address">192.168.1.10:8000 ⧉</button>
-<div class="theme-switch"><button data-mode="light" onclick="setTheme('light')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Day</button><button data-mode="dark" onclick="setTheme('dark')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Night</button><button data-mode="auto" onclick="setTheme('auto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" stroke="none"/></svg> Auto</button></div>
+<div class="pill">● Live</div>
+<button class="theme-cycle" id="themeCycle" title="Theme" onclick="cycleTheme()"></button>
 </header>
 
 <main id="view-home" class="view active">
-<section class="devices">
-<div class="card dev"><div class="tile" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><div><div class="name"><span id="serverName">This Server</span><span class="tag">This server</span></div><div class="sub" id="serverSub">LocalShare Server • Local WiFi</div></div></div>
-<div class="swap">⇄</div>
-<div class="card dev dev2"><div class="tile" style="color:var(--accent2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><div><div class="name"><span id="clientName">My PC</span><span class="dot"></span></div><div class="sub" id="clientSub">Browser • Local WiFi</div></div></div>
-<div class="card qrcard"><div><div class="name">Scan to join</div><div class="sub">Instant WiFi pairing</div></div><div id="qrBox"></div></div>
+<section class="hero">
+<div class="hero-main">
+<div class="hero-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span id="serverName">This Server</span></div>
+<div class="hero-sub">Connected • Local WiFi</div>
+<button class="hero-addr" id="heroAddr" title="Copy address">—</button>
+<div class="hero-client">This browser: <span id="clientName">My PC</span> • <span id="clientSub">Browser</span></div>
+</div>
+<div id="qrBox"></div>
 </section>
 
 <div class="grid">
@@ -253,13 +275,13 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 </section>
 
 <section class="card" id="clipboard">
-<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Shared Clipboard <span class="right-note" id="charCount">0 chars</span></h2>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Shared Clipboard <span class="right-note" id="charCount">0 chars</span><div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div></h2>
 <textarea id="clip" placeholder="Type or paste text here..."></textarea>
 <div class="btnrow">
-<button class="teal grow" onclick="copyClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
-<button class="primary grow" onclick="saveClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send Clipboard</button>
+<button class="ghost grow" onclick="copyClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+<button class="primary grow" onclick="saveClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send</button>
 <button class="ghost" onclick="pasteClipTo('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste</button>
-<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
+
 </div>
 <div class="clipfoot"><span class="synced" id="syncNote">Synced</span><span>End-to-end local</span></div>
 </section>
@@ -354,8 +376,10 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 const $=s=>document.querySelector(s);
 function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 /* Theme — default Auto */
+const THEME_ICONS={light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" stroke="none"/></svg>'};
+function cycleTheme(){let cur=localStorage.getItem('lsh-theme')||'auto';setTheme(cur==='auto'?'light':cur==='light'?'dark':'auto');toast('Theme: '+(localStorage.getItem('lsh-theme')==='light'?'Day':localStorage.getItem('lsh-theme')==='dark'?'Night':'Auto'))}
 function setTheme(m){localStorage.setItem('lsh-theme',m);applyTheme()}
-function applyTheme(){let m=localStorage.getItem('lsh-theme')||'auto';let eff=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=eff;document.querySelectorAll('.theme-switch button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m))}
+function applyTheme(){let m=localStorage.getItem('lsh-theme')||'auto';let eff=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=eff;document.querySelectorAll('.theme-switch button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));let tc=$('#themeCycle');if(tc){tc.innerHTML=THEME_ICONS[m];tc.title='Theme: '+(m==='light'?'Day':m==='dark'?'Night':'Auto')}}
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((localStorage.getItem('lsh-theme')||'auto')==='auto')applyTheme()});
 applyTheme();
 /* Server info + QR + this-browser card */
@@ -367,7 +391,7 @@ async function loadInfo(){
     if(d.hostname)$('#serverName').textContent=d.hostname;
     $('#serverSub').textContent='LocalShare Server • Local WiFi';
   }catch(e){}
-  $('#addrChip').textContent=serverURL.replace('http://','');
+  let ha=$('#heroAddr');if(ha)ha.textContent=serverURL.replace('http://','');
   let sa=$('#setAddr');if(sa)sa.textContent=serverURL.replace('http://','');
   window._info=d;
   let sp=$('#setPort');if(sp)sp.textContent=d.port;
@@ -385,7 +409,7 @@ async function loadInfo(){
   $('#clientSub').textContent=(os?os+' • ':'')+br;
 }
 function copyAddr(){navigator.clipboard&&navigator.clipboard.writeText(serverURL).then(()=>toast('Address copied ✓'))}
-$('#addrChip').onclick=copyAddr;
+$('#heroAddr').onclick=copyAddr;
 /* Clipboard — Home aur Clipboard tab dono sync rehte hain */
 let clipEls=[$('#clip'),$('#clip2')];
 function updCount(){clipEls.forEach(el=>{let c=document.getElementById(el.id==='clip'?'charCount':'charCount2');if(c)c.textContent=el.value.length+' chars'})}
@@ -523,7 +547,7 @@ class Handler(BaseHTTPRequestHandler):
             ips=local_ips(); lan=next((i for i in ips if i!="127.0.0.1"), "127.0.0.1")
             files=list_files(); shared_size=sum(f["size"] for f in files)
             import shutil; du=shutil.disk_usage(str(SHARED))
-            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.2"}); return
+            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.3"}); return
         if path=="/api/clipboard":
             txt=get_clip(); mtime=int(CLIP_FILE.stat().st_mtime) if CLIP_FILE.exists() else 0
             self.send_json({"text":txt,"updated":mtime,"history":get_history()}); return
