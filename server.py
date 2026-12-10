@@ -9,7 +9,7 @@ Features:
 Run: python3 server.py
      python3 server.py 8080   (custom port)
 """
-import os, sys, json, time, socket, mimetypes, urllib.parse, re
+import os, sys, json, time, socket, mimetypes, urllib.parse, re, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -243,6 +243,14 @@ nav.bottom button{border-radius:999px}
 .hero-client{margin-top:11px;font-size:12.5px;opacity:.78}
 .hero #qrBox{margin-left:auto}
 .hero #qrBox svg{width:88px;height:88px}
+.devrow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border)}
+.devrow:last-child{border-bottom:0}
+.devrow .ficon{width:40px;height:40px}
+.devrow .dmeta{flex:1;min-width:0}
+.devrow .dname{font-weight:700}
+.devrow .dsub{color:var(--muted);font-size:12.5px;margin-top:1px}
+.devrow .on{color:#00c896;font-size:12.5px;font-weight:700;white-space:nowrap}
+.devrow .off{color:var(--muted);font-size:12.5px;white-space:nowrap}
 #clip{min-height:104px}
 #view-clipboard .btnrow{gap:8px}
 #view-clipboard .btnrow button{padding:11px 12px;font-size:13.5px}
@@ -264,6 +272,11 @@ nav.bottom button{border-radius:999px}
 <div class="hero-client">This browser: <span id="clientName">My PC</span> • <span id="clientSub">Browser</span></div>
 </div>
 <div id="qrBox"></div>
+</section>
+
+<section class="card" style="margin-bottom:18px">
+<h2>Connected Devices <span class="right-note" id="devCount"></span></h2>
+<div id="devList"><div class="empty">No device has opened this page yet</div></div>
 </section>
 
 <div class="grid">
@@ -394,6 +407,18 @@ async function loadInfo(){
   let ha=$('#heroAddr');if(ha)ha.textContent=serverURL.replace('http://','');
   let sa=$('#setAddr');if(sa)sa.textContent=serverURL.replace('http://','');
   window._info=d;
+  let dl=$('#devList');
+  if(dl){
+    let devs=d.devices||[];
+    $('#devCount').textContent=devs.length?devs.length+(devs.length===1?' device':' devices'):'';
+    if(!devs.length){dl.innerHTML='<div class="empty">No device has opened this page yet</div>'}
+    else dl.innerHTML=devs.map(dv=>{
+      let ic=dv.kind==='PC'?'{MON}':'{PHONE}';
+      let col=dv.kind==='PC'?'var(--accent2)':'var(--accent)';
+      let when=dv.online?'<span class="on">● Online</span>':'<span class="off">Last seen '+relTime(dv.last)+'</span>';
+      return '<div class="devrow"><div class="ficon" style="background:var(--soft);color:'+col+'">'+ic+'</div><div class="dmeta"><div class="dname">'+esc(dv.label)+'</div><div class="dsub">'+esc(dv.ip)+' • '+dv.kind+'</div></div>'+when+'</div>';
+    }).join('');
+  }
   let sp=$('#setPort');if(sp)sp.textContent=d.port;
   let av=$('#aboutVer');if(av)av.textContent='v'+d.version;
   let st=$('#storageText');if(st)st.textContent=d.shared_size_h+' of '+d.disk_total_h+' used';
@@ -533,6 +558,47 @@ setInterval(loadFiles,10000);
 </script></body></html>
 """
 
+DEVICES={}
+DEVICES_LOCK=threading.Lock()
+def classify_ua(ua):
+    ua=ua or ""
+    if "iPad" in ua: kind="Tablet"
+    elif "Android" in ua or "iPhone" in ua or "Mobile" in ua: kind="Phone"
+    else: kind="PC"
+    if "Windows" in ua: os_="Windows"
+    elif "Android" in ua: os_="Android"
+    elif "iPhone" in ua or "iPad" in ua: os_="iOS"
+    elif "Mac OS" in ua or "Macintosh" in ua: os_="macOS"
+    elif "Linux" in ua: os_="Linux"
+    else: os_=""
+    if "Edg/" in ua: br="Edge"
+    elif "Firefox/" in ua: br="Firefox"
+    elif "Chrome/" in ua: br="Chrome"
+    elif "Safari/" in ua: br="Safari"
+    else: br="Browser"
+    label=" • ".join(x for x in [os_, br] if x) or br
+    return kind, label
+def note_device(handler):
+    try:
+        ip=handler.client_address[0]
+        ua=handler.headers.get("User-Agent","")
+        kind,label=classify_ua(ua)
+        now=int(time.time())
+        with DEVICES_LOCK:
+            d=DEVICES.get(ip)
+            if d is None:
+                DEVICES[ip]={"ip":ip,"kind":kind,"label":label,"first":now,"last":now,"hits":1}
+            else:
+                d["last"]=now; d["hits"]+=1; d["kind"]=kind; d["label"]=label
+    except Exception: pass
+def devices_list():
+    now=int(time.time())
+    with DEVICES_LOCK:
+        out=[]
+        for d in sorted(DEVICES.values(), key=lambda x:-x["last"]):
+            e=dict(d); e["online"]= (now-d["last"])<=120; out.append(e)
+        return out
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         sys.stderr.write("[%s] %s\n" % (self.log_date_time_string(), fmt%args))
@@ -540,6 +606,7 @@ class Handler(BaseHTTPRequestHandler):
         body=json.dumps(data).encode()
         self.send_response(code); self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(body))); self.end_headers(); self.wfile.write(body)
     def do_GET(self):
+        note_device(self)
         u=urllib.parse.urlparse(self.path); path=urllib.parse.unquote(u.path)
         if path=="/" or path=="/index.html":
             body=FRONTEND.encode(); self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.send_header("Content-Length",str(len(body))); self.end_headers(); self.wfile.write(body); return
@@ -547,7 +614,7 @@ class Handler(BaseHTTPRequestHandler):
             ips=local_ips(); lan=next((i for i in ips if i!="127.0.0.1"), "127.0.0.1")
             files=list_files(); shared_size=sum(f["size"] for f in files)
             import shutil; du=shutil.disk_usage(str(SHARED))
-            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.3"}); return
+            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.4","devices":devices_list()}); return
         if path=="/api/clipboard":
             txt=get_clip(); mtime=int(CLIP_FILE.stat().st_mtime) if CLIP_FILE.exists() else 0
             self.send_json({"text":txt,"updated":mtime,"history":get_history()}); return
@@ -562,6 +629,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Type",ctype); self.send_header("Content-Disposition",f'attachment; filename="{name}"'); self.send_header("Content-Length",str(len(data))); self.end_headers(); self.wfile.write(data); return
         self.send_json({"error":"not found"},404)
     def do_POST(self):
+        note_device(self)
         u=urllib.parse.urlparse(self.path); path=u.path
         if path=="/api/clipboard":
             length=int(self.headers.get("Content-Length",0)); raw=self.rfile.read(length) if length else b"{}"
