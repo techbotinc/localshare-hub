@@ -46,7 +46,7 @@ def human_size(n):
 def list_files():
     files=[]
     for f in sorted(SHARED.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
-        if f.is_file():
+        if f.is_file() and not f.name.startswith("."):
             st=f.stat()
             files.append({"name":f.name,"size":st.st_size,"size_h":human_size(st.st_size),"mtime":int(st.st_mtime)})
     return files
@@ -70,32 +70,39 @@ FRONTEND = r"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LocalShare Hub</title>
+<script>(function(){try{var m=localStorage.getItem('lsh-theme')||'auto';var eff=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=eff;document.documentElement.dataset.themeMode=m;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0f1226;--card:rgba(255,255,255,.08);--border:rgba(255,255,255,.14);--text:#fff;--muted:rgba(255,255,255,.65);--accent:#6c5cff;--accent2:#00d4aa;--danger:#ff5a7a}
+/* Theme: default = Auto (system). data-theme is the EFFECTIVE theme */
+:root{--bg:#0f1226;--card:rgba(255,255,255,.08);--border:rgba(255,255,255,.14);--text:#fff;--muted:rgba(255,255,255,.65);--accent:#6c5cff;--accent2:#00d4aa;--danger:#ff5a7a;--input:rgba(0,0,0,.28);--soft:rgba(255,255,255,.1);--dropbg:rgba(0,0,0,.15);--shadow:0 10px 30px #0003}
+html[data-theme="light"]{--bg:#f6f7fb;--card:#ffffff;--border:rgba(23,26,46,.13);--text:#171a2e;--muted:rgba(23,26,46,.62);--accent:#6c5cff;--accent2:#00b894;--danger:#e8436f;--input:#f1f2f8;--soft:rgba(23,26,46,.07);--dropbg:#fbfbfe;--shadow:0 10px 30px rgba(23,26,46,.08)}
+html[data-theme="light"] body{background:radial-gradient(1000px 600px at 20% -10%,#6c5cff22,transparent),radial-gradient(900px 500px at 90% 0%,#00b8941f,transparent),var(--bg)}
+.theme-switch{display:flex;gap:4px;background:var(--soft);border:1px solid var(--border);padding:4px;border-radius:999px}
+.theme-switch button{padding:7px 12px;border-radius:999px;background:transparent;color:var(--muted);font-size:13px}
+.theme-switch button.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(108,92,255,.35)}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 600px at 20% -10%,#3b2eff55,transparent),radial-gradient(900px 500px at 90% 0%,#00d4aa33,transparent),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 40px}
 .wrap{max-width:880px;margin:0 auto}
 header{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
 .logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:26px;box-shadow:0 10px 30px #0006}
 h1{font-size:24px;letter-spacing:.2px} .sub{color:var(--muted);font-size:13px;margin-top:2px}
 .badge{margin-left:auto;background:#00d4aa22;border:1px solid #00d4aa55;color:#7dffdf;padding:6px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px;backdrop-filter:blur(14px);box-shadow:0 10px 30px #0003}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 .card h2{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .hint{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:12px}
-textarea{width:100%;min-height:130px;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:14px;color:#fff;padding:14px;font-size:15px;resize:vertical;outline:none}
+textarea{width:100%;min-height:130px;background:var(--input);border:1px solid var(--border);border-radius:14px;color:var(--text);padding:14px;font-size:15px;resize:vertical;outline:none}
 textarea:focus{border-color:var(--accent)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 button,.btn{border:0;cursor:pointer;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
 .primary{background:linear-gradient(135deg,var(--accent),#8a7cff);color:#fff}
 .success{background:linear-gradient(135deg,#00b894,var(--accent2));color:#06281f}
-.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--border)}
+.ghost{background:var(--soft);color:var(--text);border:1px solid var(--border)}
 .danger{background:#ff5a7a22;color:#ff8aa0;border:1px solid #ff5a7a44}
-.drop{border:2px dashed rgba(255,255,255,.25);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;transition:.2s;background:rgba(0,0,0,.15)}
+.drop{border:2px dashed rgba(255,255,255,.25);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;transition:.2s;background:var(--dropbg)}
 .drop:hover,.drop.over{border-color:var(--accent2);background:rgba(0,212,170,.08)}
 .drop p{color:var(--muted);font-size:13px;margin-top:6px}
-.file{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.file{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
 .file:last-child{border-bottom:0}
-.ficon{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.ficon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex-shrink:0}
 .fmeta{flex:1;min-width:0}.fname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fsize{color:var(--muted);font-size:12px;margin-top:2px}
 .small{padding:8px 11px;font-size:13px;border-radius:10px}
 .progress{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:12px;display:none}
@@ -107,7 +114,7 @@ button,.btn{border:0;cursor:pointer;padding:11px 16px;border-radius:12px;font-we
 @media(max-width:560px){h1{font-size:20px}.badge{display:none}button{flex:1;justify-content:center}}
 </style></head>
 <body><div class="wrap">
-<header><div class="logo">⇄</div><div><h1>LocalShare Hub</h1><div class="sub">Phone ⇄ PC &nbsp;•&nbsp; Files + Clipboard &nbsp;•&nbsp; No internet needed</div></div><div class="badge">● Live Local</div></header>
+<header><div class="logo">⇄</div><div><h1>LocalShare Hub</h1><div class="sub">Phone ⇄ PC &nbsp;•&nbsp; Files + Clipboard &nbsp;•&nbsp; No internet needed</div></div><div class="theme-switch" id="themeSwitch"><button data-mode="light" onclick="setTheme('light')">☀ Day</button><button data-mode="dark" onclick="setTheme('dark')">🌙 Night</button><button data-mode="auto" onclick="setTheme('auto')">◐ Auto</button></div><div class="badge">● Live Local</div></header>
 
 <section class="card">
 <h2>📋 Shared Clipboard</h2>
@@ -132,7 +139,7 @@ button,.btn{border:0;cursor:pointer;padding:11px 16px;border-radius:12px;font-we
 <div class="row"><button class="ghost" onclick="loadFiles()">↻ Refresh Files</button></div>
 </section>
 
-<p style="text-align:center;color:rgba(255,255,255,.45);font-size:12px">LocalShare Hub • Sirf aapke WiFi / Hotspot par chalta hai • Files server ke <b>shared</b> folder me rehti hain</p>
+<p style="text-align:center;color:var(--muted);font-size:12px">LocalShare Hub • Sirf aapke WiFi / Hotspot par chalta hai • Files server ke <b>shared</b> folder me rehti hain</p>
 </div><div id="toast"></div>
 
 <script>
@@ -181,6 +188,10 @@ function upload(files){
   xhr.onerror=()=>toast('Upload error');
   xhr.send(fd);
 }
+function setTheme(m){localStorage.setItem('lsh-theme',m);applyTheme()}
+function applyTheme(){let m=localStorage.getItem('lsh-theme')||'auto';let eff=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=eff;document.querySelectorAll('#themeSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m))}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((localStorage.getItem('lsh-theme')||'auto')==='auto')applyTheme()});
+applyTheme();
 loadClip();loadFiles();
 setInterval(()=>{if(document.activeElement!==$('#clip'))loadClip()},4000);
 setInterval(loadFiles,8000);
