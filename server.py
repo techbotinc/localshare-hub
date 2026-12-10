@@ -92,6 +92,7 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;backgr
 html[data-theme="light"] body{background:radial-gradient(1000px 600px at 15% -10%,#6c5cff1f,transparent),radial-gradient(900px 520px at 95% 10%,#00b89417,transparent),var(--bg)}
 .wrap{max-width:1180px;margin:0 auto}
 header.top{display:flex;align-items:center;gap:14px;padding:16px 4px;flex-wrap:wrap}
+.icn{width:19px;height:19px;flex:0 0 auto}button .icn{width:17px;height:17px}.ficon .icn{width:23px;height:23px}.tile .icn{width:26px;height:26px}.logo .icn{width:23px;height:23px}.drop .cloud .icn{width:32px;height:32px}nav.bottom .ic .icn{width:21px;height:21px}.ibtn .icn{width:17px;height:17px}
 .logo{width:46px;height:46px;flex:0 0 auto;border-radius:13px;background:linear-gradient(135deg,#4f7cff,#00d4aa);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 8px 22px rgba(80,110,255,.35)}
 header.top h1{font-size:21px;letter-spacing:.2px;white-space:nowrap}
 .pill{margin-left:auto;background:rgba(0,212,170,.13);border:1px solid rgba(0,184,148,.35);color:#2fe6b0;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
@@ -229,38 +230,38 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 </style></head>
 <body><div class="wrap">
 <header class="top">
-<div class="logo">⇄</div><h1>LocalShare Hub</h1>
+<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><h1>LocalShare Hub</h1>
 <div class="pill">● Live • Local Network</div>
 <button class="addr" id="addrChip" title="Copy address">192.168.1.10:8000 ⧉</button>
-<div class="theme-switch"><button data-mode="light" onclick="setTheme('light')">☀ Day</button><button data-mode="dark" onclick="setTheme('dark')">🌙 Night</button><button data-mode="auto" onclick="setTheme('auto')">◐ Auto</button></div>
+<div class="theme-switch"><button data-mode="light" onclick="setTheme('light')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Day</button><button data-mode="dark" onclick="setTheme('dark')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Night</button><button data-mode="auto" onclick="setTheme('auto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" stroke="none"/></svg> Auto</button></div>
 </header>
 
 <main id="view-home" class="view active">
 <section class="devices">
-<div class="card dev"><div class="tile">📱</div><div><div class="name"><span id="serverName">This Server</span><span class="tag">This server</span></div><div class="sub" id="serverSub">LocalShare Server • Local WiFi</div></div></div>
+<div class="card dev"><div class="tile" style="color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><div><div class="name"><span id="serverName">This Server</span><span class="tag">This server</span></div><div class="sub" id="serverSub">LocalShare Server • Local WiFi</div></div></div>
 <div class="swap">⇄</div>
-<div class="card dev dev2"><div class="tile">💻</div><div><div class="name"><span id="clientName">My PC</span><span class="dot"></span></div><div class="sub" id="clientSub">Browser • Local WiFi</div></div></div>
+<div class="card dev dev2"><div class="tile" style="color:var(--accent2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><div><div class="name"><span id="clientName">My PC</span><span class="dot"></span></div><div class="sub" id="clientSub">Browser • Local WiFi</div></div></div>
 <div class="card qrcard"><div><div class="name">Scan to join</div><div class="sub">Instant WiFi pairing</div></div><div id="qrBox"></div></div>
 </section>
 
 <div class="grid">
 <section class="card" id="files">
 <h2>File Transfer</h2>
-<div class="drop" id="drop"><div class="cloud">☁⬆</div><b>Drop files to send</b><p>Photos, videos, documents over local WiFi</p><button class="primary" type="button">📁 Browse Files</button><input type="file" id="fileInput" multiple hidden></div>
-<div class="chips"><button class="chip" onclick="pickKind('photos')">🖼 Photos</button><button class="chip" onclick="pickKind('docs')">📄 Documents</button></div>
+<div class="drop" id="drop"><div class="cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div><b>Drop files to send</b><p>Photos, videos, documents over local WiFi</p><button class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Browse Files</button><input type="file" id="fileInput" multiple hidden></div>
+<div class="chips"><button class="chip" onclick="pickKind('photos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photos</button><button class="chip" onclick="pickKind('docs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Documents</button></div>
 <div id="upList"></div>
 </section>
 
 <section class="card" id="clipboard">
-<h2>📋 Shared Clipboard <span class="right-note" id="charCount">0 chars</span></h2>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Shared Clipboard <span class="right-note" id="charCount">0 chars</span></h2>
 <textarea id="clip" placeholder="Type or paste text here..."></textarea>
 <div class="btnrow">
-<button class="teal grow" onclick="copyClipFrom('clip')">⧉ Copy</button>
-<button class="primary grow" onclick="saveClipFrom('clip')">➤ Send Clipboard</button>
-<button class="ghost" onclick="pasteClipTo('clip')">📋 Paste</button>
-<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)">↻</button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip')">🗑</button></div>
+<button class="teal grow" onclick="copyClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+<button class="primary grow" onclick="saveClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send Clipboard</button>
+<button class="ghost" onclick="pasteClipTo('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste</button>
+<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
 </div>
-<div class="clipfoot"><span class="synced" id="syncNote">↻ Synced</span><span>End-to-end local</span></div>
+<div class="clipfoot"><span class="synced" id="syncNote">Synced</span><span>End-to-end local</span></div>
 </section>
 </div>
 
@@ -274,7 +275,7 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 
 <main id="view-files" class="view">
 <h1 class="page-h">Files</h1>
-<input class="searchbar" id="searchBox" type="search" placeholder="🔍  Search files" oninput="renderFilesView()">
+<input class="searchbar" id="searchBox" type="search" placeholder="Search files" oninput="renderFilesView()">
 <section class="card" style="margin-bottom:6px">
 <h2 style="font-size:17px">Shared Folder <span class="right-note" id="storageCount"></span></h2>
 <div class="storage-bar"><i id="storageBar" style="width:0%"></i></div>
@@ -295,14 +296,14 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 <main id="view-clipboard" class="view">
 <h1 class="page-h">Clipboard</h1>
 <section class="card" style="margin-bottom:20px">
-<h2>📋 Current Clipboard <span class="right-note" id="charCount2">0 chars</span></h2>
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Current Clipboard <span class="right-note" id="charCount2">0 chars</span></h2>
 <div class="small-note" id="syncNote2" style="margin-top:8px;color:#2fe6b0;font-weight:600">↻ Synced</div>
 <textarea id="clip2" placeholder="Type or paste text here..."></textarea>
 <div class="btnrow">
-<button class="teal grow" onclick="copyClipFrom('clip2')">⧉ Copy</button>
-<button class="primary grow" onclick="saveClipFrom('clip2')">➤ Send Clipboard</button>
-<button class="ghost" onclick="pasteClipTo('clip2')">📋 Paste</button>
-<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)">↻</button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip2')">🗑</button></div>
+<button class="teal grow" onclick="copyClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+<button class="primary grow" onclick="saveClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send Clipboard</button>
+<button class="ghost" onclick="pasteClipTo('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste</button>
+<div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
 </div>
 </section>
 <section class="card">
@@ -323,14 +324,14 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 </section>
 <div class="set-group">Appearance</div>
 <section class="card">
-<div class="srow"><span class="k">Theme</span><span class="v"><span class="theme-switch"><button data-mode="light" onclick="setTheme('light')">☀ Day</button><button data-mode="dark" onclick="setTheme('dark')">🌙 Night</button><button data-mode="auto" onclick="setTheme('auto')">◐ Auto</button></span></span></div>
+<div class="srow"><span class="k">Theme</span><span class="v"><span class="theme-switch"><button data-mode="light" onclick="setTheme('light')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Day</button><button data-mode="dark" onclick="setTheme('dark')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Night</button><button data-mode="auto" onclick="setTheme('auto')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor" stroke="none"/></svg> Auto</button></span></span></div>
 <div class="srow"><span class="k">Language</span><span class="v">English</span></div>
 </section>
 <div class="set-group">Storage</div>
 <section class="card">
 <div class="srow"><span class="k">Shared Folder</span><span class="v mono">/shared</span></div>
 <div class="srow"><span class="k">Files</span><span class="v" id="setFiles">—</span></div>
-<div class="srow" style="cursor:pointer" onclick="clearAllFiles()"><span class="k danger-txt">Clear All Files</span><span class="v">🗑</span></div>
+<div class="srow" style="cursor:pointer" onclick="clearAllFiles()"><span class="k danger-txt">Clear All Files</span><span class="v" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span></div>
 </section>
 <div class="set-group">About</div>
 <section class="card">
@@ -341,10 +342,10 @@ nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(1
 </div>
 
 <nav class="bottom">
-<button class="navbtn active" data-view="home" onclick="showView('home')"><span class="ic">⌂</span>Home</button>
-<button class="navbtn" data-view="files" onclick="showView('files')"><span class="ic">📁</span>Files</button>
-<button class="navbtn" data-view="clipboard" onclick="showView('clipboard')"><span class="ic">📋</span>Clipboard</button>
-<button class="navbtn" data-view="settings" onclick="showView('settings')"><span class="ic">⚙</span>Settings</button>
+<button class="navbtn active" data-view="home" onclick="showView('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>Home</button>
+<button class="navbtn" data-view="files" onclick="showView('files')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>Files</button>
+<button class="navbtn" data-view="clipboard" onclick="showView('clipboard')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span>Clipboard</button>
+<button class="navbtn" data-view="settings" onclick="showView('settings')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg></span>Settings</button>
 </nav>
 <div id="toast"></div>
 
@@ -366,7 +367,7 @@ async function loadInfo(){
     if(d.hostname)$('#serverName').textContent=d.hostname;
     $('#serverSub').textContent='LocalShare Server • Local WiFi';
   }catch(e){}
-  $('#addrChip').textContent=serverURL.replace('http://','')+' ⧉';
+  $('#addrChip').textContent=serverURL.replace('http://','');
   let sa=$('#setAddr');if(sa)sa.textContent=serverURL.replace('http://','');
   window._info=d;
   let sp=$('#setPort');if(sp)sp.textContent=d.port;
@@ -398,7 +399,7 @@ function renderHistory(hist,current){
   let box=$('#histList');if(!box)return;
   $('#histCount').textContent=hist.length?hist.length+' items':'';
   if(!hist.length){box.innerHTML='<div class="empty">No history yet</div>';return}
-  box.innerHTML=hist.map((h,i)=>`<div class="hist ${h.text===current?'current':''}" onclick="useHistory(${i})"><div class="ficon" style="background:var(--soft)">📋</div><div class="prev"><div class="txt">${esc(h.text)}</div><div class="tm">${fmtHistTime(h.ts)}${h.text===current?' • Current':''}</div></div><span style="font-size:16px;color:var(--muted)">⧉</span></div>`).join('');
+  box.innerHTML=hist.map((h,i)=>`<div class="hist ${h.text===current?'current':''}" onclick="useHistory(${i})"><div class="ficon" style="background:var(--soft);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><div class="prev"><div class="txt">${esc(h.text)}</div><div class="tm">${fmtHistTime(h.ts)}${h.text===current?' • Current':''}</div></div><span style="color:var(--muted);display:grid;place-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span></div>`).join('');
   window._hist=hist;
 }
 function useHistory(i){let h=(window._hist||[])[i];if(!h)return;clipEls.forEach(el=>el.value=h.text);updCount();saveClipFrom('clip2')}
@@ -407,7 +408,7 @@ async function loadClip(manual){
   try{let r=await fetch('/api/clipboard');let d=await r.json();
     clipEls.forEach(el=>{if(document.activeElement!==el||manual)el.value=d.text||''});
     updCount();
-    let note=d.updated?('↻ Synced '+relTime(d.updated)):'↻ Synced';
+    let note=d.updated?('Synced '+relTime(d.updated)):'Synced';
     $('#syncNote').textContent=note;let n2=$('#syncNote2');if(n2)n2.textContent=note.replace('Synced','Synced with server •');
     renderHistory(d.history||[], d.text||'');
     if(manual)toast('Clipboard refreshed');
@@ -429,12 +430,12 @@ async function pasteClipTo(id){
 function clearClipFrom(id){let el=document.getElementById(id);el.value='';clipEls.forEach(o=>o.value='');updCount();saveClipFrom(id)}
 /* Files */
 function relTime(ts){let s=Math.max(0,Math.floor(Date.now()/1000-ts));if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' mins ago';if(s<86400)return Math.floor(s/3600)+' hours ago';return Math.floor(s/86400)+' days ago'}
-function icon(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp'].includes(e))return['🖼️','rgba(0,212,170,.15)'];if(['mp4','mkv','mov'].includes(e))return['🎬','rgba(108,92,255,.18)'];if(['mp3','wav','m4a'].includes(e))return['🎵','rgba(255,180,0,.16)'];if(['pdf'].includes(e))return['📕','rgba(255,90,122,.15)'];if(['zip','rar','7z'].includes(e))return['🗜️','rgba(255,160,60,.16)'];return['📄','rgba(120,140,255,.15)']}
+function icon(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>','rgba(0,212,170,.15)','#00c896'];if(['mp4','mkv','mov'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>','rgba(108,92,255,.18)','#8a7cff'];if(['mp3','wav','m4a'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>','rgba(255,180,0,.16)','#e6a817'];if(['pdf'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>','rgba(255,90,122,.15)','#ff5a7a'];if(['zip','rar','7z'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>','rgba(255,160,60,.16)','#ef9421'];return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>','rgba(120,140,255,.15)','#7c8cff']}
 function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
 let allFiles=[],activeFilter='all';
 function fileCat(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp','svg'].includes(e))return'images';if(['mp4','mkv','mov','webm'].includes(e))return'videos';if(['mp3','wav','m4a','ogg'].includes(e))return'audio';if(['zip','rar','7z','tar','gz'].includes(e))return'archives';return'docs'}
 function setFilter(f){activeFilter=f;document.querySelectorAll('#filterChips .fchip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));renderFilesView()}
-function fileRow(f){let[i,bg]=icon(f.name);return `<div class="file"><div class="ficon" style="background:${bg}">${i}</div><div class="fmeta"><div class="fname">${esc(f.name)}</div><div class="fsize">${f.size_h} • ${relTime(f.mtime)}</div></div><a class="fbtn dl" href="/files/${encodeURIComponent(f.name)}" download title="Download">⬇</a><button class="fbtn del" onclick="delFile('${encodeURIComponent(f.name)}')" title="Delete">🗑</button></div>`}
+function fileRow(f){let[i,bg,col]=icon(f.name);return `<div class="file"><div class="ficon" style="background:${bg};color:${col}">${i}</div><div class="fmeta"><div class="fname">${esc(f.name)}</div><div class="fsize">${f.size_h} • ${relTime(f.mtime)}</div></div><a class="fbtn dl" href="/files/${encodeURIComponent(f.name)}" download title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a><button class="fbtn del" onclick="delFile('${encodeURIComponent(f.name)}')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>`}
 function renderFilesView(){
   let box=$('#groupList');if(!box)return;
   let q=($('#searchBox').value||'').toLowerCase();
