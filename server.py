@@ -92,140 +92,146 @@ FRONTEND = r"""<!DOCTYPE html>
 <script>(function(){try{var m=localStorage.getItem('lsh-theme')||'auto';var eff=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=eff;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0a0a0a;--card:#0a0a0a;--border:#262626;--rowline:#1c1c1c;--text:#ffffff;--muted:#a3a3a3;--faint:#737373;--accent:#ffffff;--onaccent:#0a0a0a;--green:#22c55e;--input:#0a0a0a;--soft:#171717}
-html[data-theme="light"]{--bg:#ffffff;--card:#ffffff;--border:#e5e5e5;--rowline:#f0f0f0;--text:#0a0a0a;--muted:#737373;--faint:#a3a3a3;--accent:#0a0a0a;--onaccent:#ffffff;--green:#16a34a;--input:#ffffff;--soft:#fafafa}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0 22px 110px}
-.wrap{max-width:1080px;margin:0 auto}
-.icn{width:18px;height:18px;flex:0 0 auto}button .icn{width:16px;height:16px}.ficon .icn{width:19px;height:19px}nav.bottom .ic .icn{width:20px;height:20px}.ibtn .icn{width:16px;height:16px}
-header.top{display:flex;align-items:center;gap:12px;padding:20px 0 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-header.top h1{font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.pill{margin-left:auto;font-size:12px;font-weight:600;color:var(--text);white-space:nowrap}
-.pill::first-letter{color:var(--green)}
-.theme-cycle{width:36px;height:36px;border:1px solid var(--border);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;border-radius:0}
-.theme-cycle .icn{width:17px;height:17px}
+:root{--bg:#000000;--card:#0C0C0D;--border:#262626;--rowline:#1F1F22;--text:#F8FAFC;--muted:#94A3B8;--faint:#94A3B8;--accent:#059669;--onaccent:#FFFFFF;--green:#34D399;--input:#121212;--soft:#181818;--accentsoft:#052E22;--livebg:#052E22;--livetext:#34D399;--danger:#F87171;--dangerbg:#2A0E0E;--dangerborder:#5B2121;--seg:#181818;--segon:#262626;--shadow:0 10px 28px rgba(0,0,0,.45);--tile-img-bg:#2A1D05;--tile-img:#FBBF24;--tile-vid-bg:#2D0E18;--tile-vid:#FB7185;--tile-aud-bg:#1E1533;--tile-aud:#A78BFA;--tile-zip-bg:#042F2E;--tile-zip:#2DD4BF;--tile-doc-bg:#052E22;--tile-doc:#34D399;--tile-slate-bg:#1E293B;--tile-slate:#94A3B8}
+html[data-theme="light"]{--bg:#F8FAFC;--card:#FFFFFF;--border:#E4ECFC;--rowline:#EEF2F9;--text:#0F172A;--muted:#475569;--faint:#64748B;--accent:#2563EB;--onaccent:#FFFFFF;--green:#16A34A;--input:#F8FAFC;--soft:#F1F5FD;--accentsoft:#EFF6FF;--livebg:#DCFCE7;--livetext:#166534;--danger:#DC2626;--dangerbg:#FEF2F2;--dangerborder:#FECACA;--seg:#EEF2F9;--segon:#FFFFFF;--shadow:0 10px 28px rgba(15,23,42,.10);--tile-img-bg:#FEF3C7;--tile-img:#D97706;--tile-vid-bg:#FFE4E6;--tile-vid:#E11D48;--tile-aud-bg:#EDE9FE;--tile-aud:#7C3AED;--tile-zip-bg:#CCFBF1;--tile-zip:#0F766E;--tile-doc-bg:#EFF6FF;--tile-doc:#2563EB;--tile-slate-bg:#E2E8F0;--tile-slate:#475569}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px 16px 110px}
+.wrap{max-width:640px;margin:0 auto}
+.icn{width:18px;height:18px;flex:0 0 auto}button .icn{width:16px;height:16px}.ficon .icn{width:20px;height:20px}nav.bottom .ic .icn{width:22px;height:22px}.ibtn .icn{width:18px;height:18px}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--accent);flex:none}
+.logo .icn{width:20px;height:20px}
+.ht{flex:1;min-width:0}
+header.top h1{font-size:19px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ht .sub{font-size:12.5px;color:var(--muted)}
+.pill{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--livebg);color:var(--livetext);white-space:nowrap}
+.theme-cycle{width:44px;height:44px;border:1px solid var(--border);background:var(--card);color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none;border-radius:14px}
+.theme-cycle .icn{width:20px;height:20px}
 .view{display:none}.view.active{display:block}
-.hero{display:flex;gap:18px;align-items:flex-start;padding:28px 0;border-bottom:1px solid var(--border)}
+#view-home.active{display:flex;flex-direction:column}
+#view-home .hero{order:1}#view-home .grid{display:contents}
+#view-home #files{order:2}#view-home .devices-card{order:3}#view-home #clipboard{order:4}#view-home #recent{order:5}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card h2>svg{display:none}
+.card .right-note{margin-left:auto;color:var(--accent);background:var(--soft);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.card .right-note:empty{display:none}
+.hero{display:flex;gap:14px;align-items:center}
 .hero-main{flex:1;min-width:0}
-.hero-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
-.hero-name{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:8px;display:flex;align-items:center;gap:10px;word-break:break-word}
-.hero-name .icn{display:none}
-.hero-sub{color:var(--muted);font-size:14px;margin-top:8px}
-.hero-addr{display:block;margin-top:14px;background:none;border:0;padding:0;color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:16px;cursor:pointer;text-align:left}
-.hero-status{font-size:13px;color:var(--muted);margin-top:6px}
-.hero-status b{color:var(--green);font-weight:700}
-.hero-client{margin-top:4px;font-size:12.5px;color:var(--faint)}
-#qrBox{background:#fff;border:1px solid var(--border);padding:6px;line-height:0;flex:0 0 auto}
-#qrBox svg{width:88px;height:88px}
-.card{padding:26px 0 6px}
-.card h2{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.card h2 .icn{display:none}
-.card .right-note{margin-left:auto;color:var(--faint);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
-.grid{display:grid;grid-template-columns:1.18fr .82fr;gap:0 44px}
-.drop{margin-top:14px;border:1px dashed var(--border);padding:26px 16px 22px;text-align:center;cursor:pointer;transition:border-color .2s}
-.drop:hover,.drop.over{border-color:var(--text)}
-.drop .cloud{display:grid;place-items:center;color:var(--text);margin-bottom:12px}
-.drop .cloud .icn{width:28px;height:28px}
-.drop b{font-size:17px;font-weight:700;display:block;letter-spacing:-.01em}
-.drop p{color:var(--muted);font-size:13.5px;margin:7px 0 18px}
-button,.btn{border:0;cursor:pointer;padding:13px 20px;border-radius:0;font-weight:700;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;background:transparent;color:var(--text)}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero-name,.hero-sub,.hero-status,.hero-client{display:none}
+.hero-addr{display:block;margin:4px 0 12px;background:none;border:0;padding:0;color:var(--text);font-weight:800;font-size:21px;letter-spacing:-.01em;cursor:pointer;text-align:left;font-family:inherit;white-space:nowrap}
+html[data-theme="dark"] .hero-addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17.5px}
+.addr-btns{display:flex;gap:8px}
+#qrBox{background:#fff;border-radius:14px;padding:8px;line-height:0;flex:none}
+#qrBox svg{width:84px;height:84px}
+#files{background:transparent;border:0;padding:0;margin-bottom:0}
+#files h2{display:none}
+.drop{cursor:pointer}
+.drop.over{outline:2px dashed var(--accent);outline-offset:4px;border-radius:17px}
+.drop .cloud,.drop b,.drop p{display:none}
+button,.btn{border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:13px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;background:var(--soft);color:var(--text);white-space:nowrap}
 .primary,.teal{background:var(--accent);color:var(--onaccent)}
-.drop .primary{width:100%;padding:16px;font-size:15px}
-.ghost{background:transparent;color:var(--text)}
-.chips{display:none;gap:0;margin-top:14px;border:1px solid var(--border)}
-.chip{flex:1;background:transparent;color:var(--text);padding:13px 6px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
-.chip+.chip{border-left:1px solid var(--border)}
-.uprow{padding:14px 0;border-bottom:1px solid var(--rowline)}
+.drop .primary{width:100%;min-height:56px;border-radius:17px;font-size:16.5px;font-weight:700;box-shadow:0 8px 20px rgba(37,99,235,.28);margin-bottom:10px}
+html[data-theme="dark"] .drop .primary{box-shadow:0 8px 24px rgba(5,150,105,.35)}
+.ghost{background:var(--soft);color:var(--accent)}
+html[data-theme="dark"] .ghost{background:var(--soft);color:var(--text);border:1px solid #2A2A2A}
+.chips{display:flex;gap:10px;margin-bottom:14px}
+.chip{flex:1;min-height:50px;background:var(--card);border:1px solid var(--border);border-radius:15px;color:var(--text);font-weight:600;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.uprow{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .uprow .top{display:flex;gap:10px;align-items:baseline}
-.uprow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.uprow .pc{margin-left:auto;font-weight:700;font-size:13px}
+.uprow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.uprow .pc{margin-left:auto;font-weight:700;font-size:13px;color:var(--accent)}
 .uprow .meta{color:var(--muted);font-size:12.5px;margin-top:2px}
-.bar{height:2px;background:var(--border);margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--text);transition:width .2s}
-textarea{width:100%;min-height:120px;margin-top:12px;background:var(--input);border:1px solid var(--border);border-radius:0;color:var(--text);padding:15px;font-size:15px;line-height:1.55;resize:vertical;outline:none;font-family:inherit}
-textarea:focus{border-color:var(--text)}
-#clip{min-height:96px}
-.btnrow{display:flex;gap:26px;margin-top:16px;align-items:center;flex-wrap:wrap}
-.btnrow button{padding:6px 0;font-size:14px}
-.btnrow .primary,.btnrow .teal{padding:12px 22px}
-.icon-btns{display:flex;gap:14px;margin-left:auto}
-.ibtn{background:transparent;border:0;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:4px}
-.clipfoot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-size:12.5px;color:var(--faint)}
+.bar{height:5px;background:var(--border);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s}
+textarea{width:100%;min-height:64px;background:var(--input);border:1.5px dashed var(--border);border-radius:14px;color:var(--text);padding:14px;font-size:14px;line-height:1.5;resize:vertical;outline:none;font-family:inherit}
+textarea:focus{border-color:var(--accent);border-style:solid}
+#clip{min-height:56px}#clip2{min-height:96px;border-style:solid}
+.btnrow{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.btnrow>button{flex:1 1 28%;justify-content:center}.btnrow .icon-btns{order:4;margin-left:auto}
+.btnrow .icon-btns{flex:none}
+#clipboard .btnrow button:nth-child(1){order:2}
+#clipboard .btnrow button:nth-child(2){order:3}
+#clipboard .btnrow button:nth-child(3){order:1}
+#view-clipboard .btnrow button:nth-child(1){order:2}
+#view-clipboard .btnrow button:nth-child(2){order:3}
+#view-clipboard .btnrow button:nth-child(3){order:1}
+.icon-btns{display:flex;gap:8px;margin-left:auto}
+.ibtn{width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0;min-height:40px}
+.clipfoot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--faint)}
 .clipfoot .synced{color:var(--green);font-weight:600}
-.file,.devrow,.hist{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--rowline)}
+.file,.devrow,.hist{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rowline)}
 .file:last-child,.devrow:last-child,.hist:last-child{border-bottom:0}
-.ficon{display:grid;place-items:center;flex:0 0 auto;background:transparent!important;color:var(--text)!important}
+.ficon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
 .fmeta,.devrow .dmeta,.hist .prev{flex:1;min-width:0}
-.fname,.devrow .dname,.hist .txt{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fsize,.devrow .dsub,.hist .tm{color:var(--muted);font-size:13px;margin-top:2px}
-.devrow .on{color:var(--green);font-size:12.5px;font-weight:700;white-space:nowrap}
+.fname,.devrow .dname,.hist .txt{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsize,.devrow .dsub,.hist .tm{color:var(--muted);font-size:12.5px;margin-top:2px}
+.devrow .on{width:10px;height:10px;border-radius:50%;background:#16A34A;flex:none;font-size:0}
 .devrow .off{color:var(--faint);font-size:12.5px;white-space:nowrap}
-.fbtn{display:grid;place-items:center;text-decoration:none;cursor:pointer;border:0;background:transparent;padding:4px}
-.fbtn.dl{color:var(--text)}
-.fbtn.del{color:var(--faint)}
-.empty{color:var(--faint);padding:20px 0;font-size:14px}
-.page-h{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:26px 0 4px}
-.searchbar{width:100%;background:transparent;border:0;border-bottom:1px solid var(--text);border-radius:0;color:var(--text);padding:14px 0;font-size:15px;outline:none;font-family:inherit}
+.fbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;text-decoration:none;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);padding:0;flex:none}
+.fbtn.del{color:var(--danger)}
+.empty{color:var(--faint);padding:16px 0;font-size:14px;text-align:center}
+.page-h{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:2px 0 14px}
+.searchbar{width:100%;min-height:52px;background:var(--card);border:1.5px solid var(--border);border-radius:16px;color:var(--text);padding:0 16px;font-size:15px;outline:none;font-family:inherit;margin-bottom:12px}
+.searchbar:focus{border-color:var(--accent)}
 .searchbar::placeholder{color:var(--faint)}
-.storage-bar{height:2px;background:var(--border);overflow:hidden;margin:14px 0 10px}
-.storage-bar i{display:block;height:100%;background:var(--text)}
+#view-files.active{display:flex;flex-direction:column}
+#view-files .page-h{order:0}#view-files .searchbar{order:1}#view-files .fchips{order:2}#view-files .storage-card{order:3}#view-files #groupList{order:4}
+.storage-bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:4px 0 8px}
+.storage-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
 .small-note{color:var(--muted);font-size:13px}
-.fchips{display:flex;gap:22px;overflow-x:auto;padding:18px 0 0;scrollbar-width:none}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
 .fchips::-webkit-scrollbar{display:none}
-.fchip{flex:0 0 auto;background:transparent;border:0;color:var(--faint);padding:0 0 8px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
-.fchip.active{color:var(--text);border-bottom:2px solid var(--text)}
-.ghead{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:26px 0 2px}
-.fab{position:fixed;right:22px;bottom:96px;width:52px;height:52px;border-radius:0;background:var(--accent);color:var(--onaccent);font-size:26px;z-index:60;display:none;place-items:center;padding:0}
+.fchip{flex:0 0 auto;min-height:40px;background:var(--card);border:1px solid var(--border);border-radius:999px;color:var(--muted);padding:0 16px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.fchip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.ghead{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:6px 0 8px}
+#groupList .card{padding:6px 16px}
+.fab{position:fixed;right:20px;bottom:104px;width:58px;height:58px;border-radius:19px;background:var(--accent);color:#fff;font-size:26px;z-index:60;display:none;place-items:center;padding:0;box-shadow:0 10px 24px rgba(37,99,235,.4)}
 .fab.show{display:grid}
 .hist{cursor:pointer}
-.hist.current{border-left:2px solid var(--text);padding-left:12px}
-.set-group{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:28px 0 4px}
-.srow{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--rowline)}
+.hist.current .ficon{outline:2px solid var(--accent)}
+.danger-btn{width:100%;min-height:52px;border-radius:16px;background:var(--dangerbg);border:1px solid var(--dangerborder);color:var(--danger);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;margin-bottom:14px}
+.set-group{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px}
+.set-group:first-of-type{margin-top:0}
+.srow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--rowline);min-height:48px}
 .srow:last-child{border-bottom:0}
-.srow .k{font-weight:600;font-size:15px}
+.srow .k{font-weight:600;font-size:14.5px}
 .srow .v{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
-.danger-txt{color:var(--text)}
-.theme-switch{display:inline-flex;border:1px solid var(--border)}
-.theme-switch button{border:0;cursor:pointer;padding:8px 14px;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
-.theme-switch button+button{border-left:1px solid var(--border)}
-.theme-switch button.active{background:var(--accent);color:var(--onaccent)}
-nav.bottom{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--border);padding:12px 8px 16px;z-index:50}
-nav.bottom button{flex:0 0 130px;background:transparent;color:var(--faint);font-size:11px;font-weight:600;padding:2px;border-radius:0;flex-direction:column;gap:4px}
+.danger-txt{color:var(--danger)}
+.danger-card{background:var(--dangerbg);border-color:var(--dangerborder);padding:10px}
+.danger-card .danger-btn{margin-bottom:0;background:transparent;border:0}
+.srow:has(.theme-switch){flex-wrap:wrap}.srow:has(.theme-switch) .v{margin-left:0;width:100%;margin-top:10px}.theme-switch{display:flex;background:var(--seg);border-radius:14px;padding:4px;gap:2px;width:100%}
+.theme-switch button{flex:1;border:0;cursor:pointer;min-height:44px;padding:0 10px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.theme-switch button.active{background:var(--segon);color:var(--accent);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+nav.bottom{display:flex;position:fixed;left:16px;right:16px;bottom:16px;max-width:608px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:8px;z-index:50;box-shadow:var(--shadow)}
+nav.bottom button{flex:1;background:transparent;color:var(--faint);font-size:11.5px;font-weight:600;padding:8px 0 6px;border-radius:16px;min-height:52px;flex-direction:column;gap:3px}
 nav.bottom button .ic{display:block}
-nav.bottom button.active{color:var(--text)}
-nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--text)}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(80px);background:var(--accent);color:var(--onaccent);padding:12px 18px;font-size:14px;font-weight:600;transition:.3s;z-index:99;max-width:92vw;text-align:center;opacity:0}
+nav.bottom button.active{background:var(--accentsoft);color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;transition:.3s;z-index:99;max-width:92vw;text-align:center;opacity:0}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-@media(max-width:640px){
- body{padding:0 22px 110px}
- .chips{display:flex}
- nav.bottom button{flex:1}
- .hero-name{font-size:29px}
- #qrBox svg{width:80px;height:80px}
-}
 </style></head>
 <body><div class="wrap">
 <header class="top">
-<h1>LocalShare Hub</h1>
-<div class="pill">● Live</div>
+<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><div class="ht"><h1>LocalShare Hub</h1><span class="sub">Phone &harr; PC</span></div>
+<span class="pill">● Live</span>
 <button class="theme-cycle" id="themeCycle" title="Theme" onclick="cycleTheme()"></button>
 </header>
 
 <main id="view-home" class="view active">
-<section class="hero">
+<section class="card hero">
 <div class="hero-main">
 <div class="hero-label">This Device</div>
 <div class="hero-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span id="serverName">This Server</span></div>
 <div class="hero-sub" id="serverSub">Connected • Local WiFi</div>
-<button class="hero-addr" id="heroAddr" title="Copy address">—</button>
+<button class="hero-addr" id="heroAddr" title="Copy address">—</button><div class="addr-btns"><button class="ghost" onclick="copyAddr()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button></div>
 <div class="hero-status"><b>● Running</b> — open this address on your PC</div>
 <div class="hero-client">This browser: <span id="clientName">My PC</span> • <span id="clientSub">Browser</span></div>
 </div>
 <div id="qrBox"></div>
 </section>
 
-<section class="card" style="margin-bottom:18px">
+<section class="card devices-card">
 <h2>Connected Devices <span class="right-note" id="devCount"></span></h2>
 <div id="devList"><div class="empty">No device has opened this page yet</div></div>
 </section>
@@ -233,7 +239,7 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 <div class="grid">
 <section class="card" id="files">
 <h2>File Transfer</h2>
-<div class="drop" id="drop"><div class="cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div><b>Drop files to send</b><p>Photos, videos, documents over local WiFi</p><button class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Browse Files</button><input type="file" id="fileInput" multiple hidden></div>
+<div class="drop" id="drop"><div class="cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg></div><button class="primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg> Send files</button><input type="file" id="fileInput" multiple hidden></div>
 <div class="chips"><button class="chip" onclick="pickKind('photos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photos</button><button class="chip" onclick="pickKind('docs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Documents</button></div>
 <div id="upList"></div>
 </section>
@@ -251,7 +257,7 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 </section>
 </div>
 
-<section class="card" id="recent" style="margin-bottom:20px">
+<section class="card" id="recent">
 <h2>Recent Transfers <span class="right-note" id="fileCount"></span></h2>
 <div id="fileList"></div>
 </section>
@@ -262,8 +268,8 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 <main id="view-files" class="view">
 <h1 class="page-h">Files</h1>
 <input class="searchbar" id="searchBox" type="search" placeholder="Search files" oninput="renderFilesView()">
-<section class="card" style="margin-bottom:6px">
-<h2>Shared Folder <span class="right-note" id="storageCount"></span></h2>
+<section class="card storage-card">
+<h2>Storage <span class="right-note" id="storageCount"></span></h2>
 <div class="storage-bar"><i id="storageBar" style="width:0%"></i></div>
 <div class="small-note" id="storageText">—</div>
 </section>
@@ -286,8 +292,8 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 <div class="small-note" id="syncNote2" style="margin-top:8px;color:var(--green);font-weight:600">↻ Synced</div>
 <textarea id="clip2" placeholder="Type or paste text here..."></textarea>
 <div class="btnrow">
-<button class="teal grow" onclick="copyClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
-<button class="primary grow" onclick="saveClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send Clipboard</button>
+<button class="ghost grow" onclick="copyClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button>
+<button class="primary grow" onclick="saveClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send</button>
 <button class="ghost" onclick="pasteClipTo('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste</button>
 <div class="icon-btns"><button class="ibtn" title="Refresh" onclick="loadClip(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button><button class="ibtn" title="Clear" onclick="clearClipFrom('clip2')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>
 </div>
@@ -295,7 +301,7 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 <section class="card">
 <h2>History <span class="right-note" id="histCount"></span></h2>
 <div id="histList"></div>
-<div class="btnrow"><button class="ghost" style="border:1px solid var(--border);padding:11px 16px" onclick="clearHistory()">Clear History</button></div>
+<button class="danger-btn" onclick="clearHistory()">Clear History</button>
 </section>
 </main>
 
@@ -306,7 +312,7 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 <div class="srow"><span class="k">LocalShare Server</span><span class="v" style="color:var(--green);font-weight:700">● Running</span></div>
 <div class="srow"><span class="k">Address</span><span class="v mono" id="setAddr">—</span></div>
 <div class="srow"><span class="k">Port</span><span class="v" id="setPort">—</span></div>
-<div class="btnrow"><button class="ghost" style="border:1px solid var(--border);flex:1;padding:13px" onclick="serverAction('restart')">Restart Server</button><button style="border:1px solid var(--border);flex:0 0 auto;padding:13px 22px" onclick="serverAction('stop')">Stop</button></div>
+<div class="btnrow"><button class="ghost" onclick="serverAction('restart')">Restart Server</button><button class="ghost" onclick="serverAction('stop')">Stop</button></div>
 </section>
 <div class="set-group">Appearance</div>
 <section class="card">
@@ -317,11 +323,12 @@ nav.bottom button.active::after{content:'';width:4px;height:4px;border-radius:50
 <section class="card">
 <div class="srow"><span class="k">Shared Folder</span><span class="v mono">/shared</span></div>
 <div class="srow"><span class="k">Files</span><span class="v" id="setFiles">—</span></div>
-<div class="srow" style="cursor:pointer" onclick="clearAllFiles()"><span class="k danger-txt">Clear All Files</span><span class="v" style="color:var(--faint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></span></div>
 </section>
+<div class="set-group">Danger Zone</div>
+<section class="card danger-card"><button class="danger-btn" onclick="clearAllFiles()">Clear All Files</button></section>
 <div class="set-group">About</div>
 <section class="card">
-<div class="srow"><span class="k">LocalShare Hub</span><span class="v" id="aboutVer">v1.5</span></div>
+<div class="srow"><span class="k">LocalShare Hub</span><span class="v" id="aboutVer">v1.6</span></div>
 <div class="small-note" style="margin-top:10px">Local network only — no internet used.</div>
 </section>
 </main>
@@ -363,19 +370,19 @@ async function loadInfo(){
   let dl=$('#devList');
   if(dl){
     let devs=d.devices||[];
-    $('#devCount').textContent=devs.length?devs.length+(devs.length===1?' device':' devices'):'';
+    $('#devCount').textContent=devs.length?devs.length:'';
     if(!devs.length){dl.innerHTML='<div class="empty">No device has opened this page yet</div>'}
     else dl.innerHTML=devs.map(dv=>{
       let ic=dv.kind==='PC'?DEV_ICON_PC:DEV_ICON_PHONE;
-      let col=dv.kind==='PC'?'var(--accent2)':'var(--accent)';
-      let when=dv.online?'<span class="on">● Online</span>':'<span class="off">Last seen '+relTime(dv.last)+'</span>';
+      let col='var(--accent)';
+      let when=dv.online?'<span class="on" title="Online"></span>':'<span class="off">Last seen '+relTime(dv.last)+'</span>';
       return '<div class="devrow"><div class="ficon" style="background:var(--soft);color:'+col+'">'+ic+'</div><div class="dmeta"><div class="dname">'+esc(dv.label)+'</div><div class="dsub">'+esc(dv.ip)+' • '+dv.kind+'</div></div>'+when+'</div>';
     }).join('');
   }
   let sp=$('#setPort');if(sp)sp.textContent=d.port;
   let av=$('#aboutVer');if(av)av.textContent='v'+d.version;
-  let st=$('#storageText');if(st)st.textContent=d.shared_size_h+' of '+d.disk_total_h+' used';
-  let sb=$('#storageBar');if(sb)sb.style.width=Math.max(2,Math.round(d.shared_size/d.disk_total*100))+'%';
+  let st=$('#storageText');if(st)st.textContent=d.shared_size_h+' used';
+  let sb=$('#storageBar');if(sb)sb.style.width=Math.min(100,Math.max(2,Math.round(d.shared_size/d.disk_total*100)))+'%';
   let sc=$('#storageCount');if(sc)sc.textContent=d.file_count+' files';
   let sf2=$('#setFiles');if(sf2)sf2.textContent=d.file_count+' items, '+d.shared_size_h;
   let _se=$('#serverAddr');if(_se)_se.textContent=serverURL;
@@ -399,9 +406,9 @@ function fmtHistTime(ts){let d=new Date(ts*1000),now=new Date();let y=new Date(n
   return d.toLocaleDateString()+' '+time}
 function renderHistory(hist,current){
   let box=$('#histList');if(!box)return;
-  $('#histCount').textContent=hist.length?hist.length+' items':'';
+  $('#histCount').textContent=hist.length?hist.length:'';
   if(!hist.length){box.innerHTML='<div class="empty">No history yet</div>';return}
-  box.innerHTML=hist.map((h,i)=>`<div class="hist ${h.text===current?'current':''}" onclick="useHistory(${i})"><div class="ficon" style="background:var(--soft);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><div class="prev"><div class="txt">${esc(h.text)}</div><div class="tm">${fmtHistTime(h.ts)}${h.text===current?' • Current':''}</div></div><span style="color:var(--muted);display:grid;place-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span></div>`).join('');
+  box.innerHTML=hist.map((h,i)=>`<div class="hist ${h.text===current?'current':''}" onclick="useHistory(${i})"><div class="ficon" style="background:var(--soft);color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><div class="prev"><div class="txt">${esc(h.text)}</div><div class="tm">${fmtHistTime(h.ts)} • Tap to restore${h.text===current?' • Current':''}</div></div><span style="color:var(--muted);display:grid;place-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span></div>`).join('');
   window._hist=hist;
 }
 function useHistory(i){let h=(window._hist||[])[i];if(!h)return;clipEls.forEach(el=>el.value=h.text);updCount();saveClipFrom('clip2')}
@@ -411,7 +418,7 @@ async function loadClip(manual){
     clipEls.forEach(el=>{if(document.activeElement!==el||manual)el.value=d.text||''});
     updCount();
     let note=d.updated?('Synced '+relTime(d.updated)):'Synced';
-    $('#syncNote').textContent=note;let n2=$('#syncNote2');if(n2)n2.textContent=note.replace('Synced','Synced with server •');
+    $('#syncNote').textContent=note;let n2=$('#syncNote2');if(n2)n2.textContent='✓ '+note;
     renderHistory(d.history||[], d.text||'');
     if(manual)toast('Clipboard refreshed');
   }catch(e){}
@@ -427,17 +434,17 @@ async function copyClipFrom(id){
 }
 async function pasteClipTo(id){
   let el=document.getElementById(id);
-  try{let t=await navigator.clipboard.readText();el.value=t;clipEls.forEach(o=>{if(o!==el)o.value=t});updCount();toast('Pasted — tap Send Clipboard')}catch(e){el.focus();toast('Long-press the box and tap Paste')}
+  try{let t=await navigator.clipboard.readText();el.value=t;clipEls.forEach(o=>{if(o!==el)o.value=t});updCount();toast('Pasted — tap Send')}catch(e){el.focus();toast('Long-press the box and tap Paste')}
 }
 function clearClipFrom(id){let el=document.getElementById(id);el.value='';clipEls.forEach(o=>o.value='');updCount();saveClipFrom(id)}
 /* Files */
 function relTime(ts){let s=Math.max(0,Math.floor(Date.now()/1000-ts));if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' mins ago';if(s<86400)return Math.floor(s/3600)+' hours ago';return Math.floor(s/86400)+' days ago'}
-function icon(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>','rgba(0,212,170,.15)','#00c896'];if(['mp4','mkv','mov'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>','rgba(108,92,255,.18)','#8a7cff'];if(['mp3','wav','m4a'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>','rgba(255,180,0,.16)','#e6a817'];if(['pdf'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>','rgba(255,90,122,.15)','#ff5a7a'];if(['zip','rar','7z'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>','rgba(255,160,60,.16)','#ef9421'];return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>','rgba(120,140,255,.15)','#7c8cff']}
+function icon(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>','var(--tile-img-bg)','var(--tile-img)'];if(['mp4','mkv','mov'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>','var(--tile-vid-bg)','var(--tile-vid)'];if(['mp3','wav','m4a'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>','var(--tile-aud-bg)','var(--tile-aud)'];if(['pdf'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>','var(--tile-doc-bg)','var(--tile-doc)'];if(['zip','rar','7z'].includes(e))return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>','var(--tile-zip-bg)','var(--tile-zip)'];return['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>','var(--tile-slate-bg)','var(--tile-slate)']}
 function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML}
 let allFiles=[],activeFilter='all';
 function fileCat(n){let e=n.split('.').pop().toLowerCase();if(['jpg','jpeg','png','gif','webp','svg'].includes(e))return'images';if(['mp4','mkv','mov','webm'].includes(e))return'videos';if(['mp3','wav','m4a','ogg'].includes(e))return'audio';if(['zip','rar','7z','tar','gz'].includes(e))return'archives';return'docs'}
 function setFilter(f){activeFilter=f;document.querySelectorAll('#filterChips .fchip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));renderFilesView()}
-function fileRow(f){let[i,bg,col]=icon(f.name);return `<div class="file"><div class="ficon" style="background:${bg};color:${col}">${i}</div><div class="fmeta"><div class="fname">${esc(f.name)}</div><div class="fsize">${f.size_h} • ${relTime(f.mtime)}</div></div><a class="fbtn dl" href="/files/${encodeURIComponent(f.name)}" download title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a><button class="fbtn del" onclick="delFile('${encodeURIComponent(f.name)}')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>`}
+function fileRow(f){let[i,bg,col]=icon(f.name);return `<div class="file"><div class="ficon" style="background:${bg};color:${col}">${i}</div><div class="fmeta"><div class="fname">${esc(f.name)}</div><div class="fsize">${f.size_h} • ${new Date(f.mtime*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</div></div><a class="fbtn dl" href="/files/${encodeURIComponent(f.name)}" download title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a><button class="fbtn del" onclick="delFile('${encodeURIComponent(f.name)}')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>`}
 function renderFilesView(){
   let box=$('#groupList');if(!box)return;
   let q=($('#searchBox').value||'').toLowerCase();
@@ -445,11 +452,11 @@ function renderFilesView(){
   if(!list.length){box.innerHTML='<section class="card"><div class="empty">No files found</div></section>';return}
   let groups={};let now=new Date();let y=new Date();y.setDate(now.getDate()-1);
   list.forEach(f=>{let d=new Date(f.mtime*1000);let k=d.toDateString()===now.toDateString()?'Today':(d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString());(groups[k]=groups[k]||[]).push(f)});
-  box.innerHTML=Object.keys(groups).map(k=>`<div class="ghead">${k}</div><section class="card" style="padding-top:8px;padding-bottom:8px">${groups[k].map(fileRow).join('')}</section>`).join('');
+  box.innerHTML=Object.keys(groups).map(k=>`<div class="ghead">${k}</div><section class="card">${groups[k].map(fileRow).join('')}</section>`).join('');
 }
 async function loadFiles(){
   try{let r=await fetch('/api/files');let d=await r.json();allFiles=d.files;let box=$('#fileList');
-  $('#fileCount').textContent=d.files.length?d.files.length+' items':'';
+  $('#fileCount').textContent=d.files.length?d.files.length:'';
   if(!d.files.length){box.innerHTML='<div class="empty">No transfers yet</div>';return}
   box.innerHTML=d.files.slice(0,5).map(fileRow).join('');
   let sf=$('#setFiles');if(sf)sf.textContent=d.files.length+' items';
@@ -567,7 +574,7 @@ class Handler(BaseHTTPRequestHandler):
             ips=local_ips(); lan=next((i for i in ips if i!="127.0.0.1"), "127.0.0.1")
             files=list_files(); shared_size=sum(f["size"] for f in files)
             import shutil; du=shutil.disk_usage(str(SHARED))
-            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.5","devices":devices_list()}); return
+            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.6","devices":devices_list()}); return
         if path=="/api/clipboard":
             txt=get_clip(); mtime=int(CLIP_FILE.stat().st_mtime) if CLIP_FILE.exists() else 0
             self.send_json({"text":txt,"updated":mtime,"history":get_history()}); return
