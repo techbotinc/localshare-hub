@@ -89,6 +89,7 @@ FRONTEND = r"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LocalShare Hub</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23FFFFFF'/><circle cx='198' cy='256' r='80' fill='none' stroke='%232563EB' stroke-width='44'/><circle cx='314' cy='256' r='80' fill='none' stroke='%23059669' stroke-width='44'/><path d='M242.7 189.7A80 80 0 0 1 266.6 214.8' fill='none' stroke='%23FFFFFF' stroke-width='62' stroke-linecap='round'/><path d='M242.7 189.7A80 80 0 0 1 266.6 214.8' fill='none' stroke='%232563EB' stroke-width='44' stroke-linecap='round'/></svg>">
 <script>(function(){try{var m=localStorage.getItem('lsh-theme')||'auto';var eff=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;document.documentElement.dataset.theme=eff;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -98,8 +99,8 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
 .wrap{max-width:640px;margin:0 auto}
 .icn{width:18px;height:18px;flex:0 0 auto}button .icn{width:16px;height:16px}.ficon .icn{width:20px;height:20px}nav.bottom .ic .icn{width:22px;height:22px}.ibtn .icn{width:18px;height:18px}
 header.top{display:flex;align-items:center;gap:6px;margin-bottom:16px;flex-wrap:nowrap}
-.logo{width:36px;height:36px;border-radius:var(--r-md);display:grid;place-items:center;color:#fff;background:var(--accent-btn);flex:none}
-.logo .icn{width:20px;height:20px}
+.logo{width:36px;height:36px;border-radius:var(--r-md);display:grid;place-items:center;background:#FFFFFF;border:1px solid #E2E8F0;flex:none}
+.logo svg{width:30px;height:auto;display:block}
 .ht{flex:1;min-width:0}
 header.top h1{font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ht .sub{font-size:12.5px;color:var(--text-2)}
@@ -292,7 +293,7 @@ nav.bottom button.active .ic{transform:translateY(-1px) scale(1.08)}
 </style></head>
 <body><div class="wrap">
 <header class="top">
-<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icn"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><div class="ht"><h1>LocalShare Hub</h1><span class="sub">Phone &harr; PC</span></div>
+<div class="logo" aria-hidden="true"><svg viewBox="76 134 360 244" fill="none"><circle cx="198" cy="256" r="80" stroke="#2563EB" stroke-width="44"/><circle cx="314" cy="256" r="80" stroke="#059669" stroke-width="44"/><path d="M242.7 189.7A80 80 0 0 1 266.6 214.8" stroke="#FFFFFF" stroke-width="62" stroke-linecap="round"/><path d="M242.7 189.7A80 80 0 0 1 266.6 214.8" stroke="#2563EB" stroke-width="44" stroke-linecap="round"/></svg></div><div class="ht"><h1>LocalShare Hub</h1><span class="sub">Phone &harr; PC</span></div>
 <span class="pill" id="livePill"><span class="dot" aria-hidden="true"></span><span id="liveText">Live</span></span>
 <button class="top-act" id="topTheme" onclick="cycleTheme()" aria-label="Theme: Auto. Tap to change" title="Theme: Auto"><span id="topThemeIcon"></span></button>
 <button class="top-act" id="topPower" onclick="toggleServer()" aria-label="Stop server" title="Stop server"><span id="topPowerIcon"></span></button>
@@ -391,7 +392,7 @@ nav.bottom button.active .ic{transform:translateY(-1px) scale(1.08)}
 <button class="danger-btn" onclick="clearAllFiles()">Clear All Files</button>
 <div class="set-group">About</div>
 <section class="card">
-<div class="srow"><span class="k">Version</span><span class="v" id="aboutVer">v1.8</span></div>
+<div class="srow"><span class="k">Version</span><span class="v" id="aboutVer">v1.9</span></div>
 <div class="small-note" style="margin-top:10px">Local network only — no internet used.</div>
 </section>
 </main>
@@ -775,7 +776,7 @@ class Handler(BaseHTTPRequestHandler):
             ips=local_ips(); lan=next((i for i in ips if i!="127.0.0.1"), "127.0.0.1")
             files=list_files(); shared_size=sum(f["size"] for f in files)
             import shutil; du=shutil.disk_usage(str(SHARED))
-            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.8","devices":devices_list()}); return
+            self.send_json({"hostname":socket.gethostname(),"port":PORT,"ips":ips,"url":f"http://{lan}:{PORT}","file_count":len(files),"shared_size":shared_size,"shared_size_h":human_size(shared_size),"disk_total":du.total,"disk_total_h":human_size(du.total),"version":"1.9","devices":devices_list()}); return
         if path=="/api/clipboard":
             txt=get_clip(); mtime=int(CLIP_FILE.stat().st_mtime) if CLIP_FILE.exists() else 0
             self.send_json({"text":txt,"updated":mtime,"history":get_history()}); return
